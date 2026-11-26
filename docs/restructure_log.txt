@@ -1,0 +1,37 @@
+20261103 CLEA2026.04 - Muni Growth Benchmarks v3.xlsx  ->  model/
+hybrid growth.csv  ->  model/
+raw_data  ->  data/raw
+GCCSA_2021_AUST_SHP_GDA2020  ->  data/shapefiles/
+LGA_2026_AUST_SHP_GDA2020  ->  data/shapefiles/
+SA4_2026_AUST_SHP_GDA2020  ->  data/shapefiles/
+lga_to_sa4.csv  ->  data/
+results_app.R  ->  dashboards/
+plotting.R  ->  maps/
+Aus_LGA_FY27.png  ->  maps/output/
+NSW_LGA.png  ->  maps/output/
+NSW_LGA_FY27.png  ->  maps/output/
+QLD_LGA.png  ->  maps/output/
+QLD_LGA_FY27.png  ->  maps/output/
+VIC_LGA.png  ->  maps/output/
+VIC_LGA_FY27.png  ->  maps/output/
+WA_LGA.png  ->  maps/output/
+WA_LGA_FY27.png  ->  maps/output/
+aus_cleanaway.png  ->  maps/output/
+legend.png  ->  maps/output/
+map.png  ->  maps/output/
+261110 CLEA2026-04 Growth benchmark forecasts FY28-30 v4.xlsx  ->  forecasts/
+HANDOFF_map_hover.md  ->  docs/
+reports/Cleanaway region insights - Hybrid.md  ->  docs/
+20261027 CLEA2026.04 - Muni Growth Benchmarks.csv  ->  archive/workbooks/
+20261027 CLEA2026.04 - Muni Growth Benchmarks.xlsx  ->  archive/workbooks/
+20261030 CLEA2026.04 - Muni Growth Benchmarks - Linear Trend.xlsx  ->  archive/workbooks/
+20261030 CLEA2026.04 - Muni Growth Benchmarks v2.csv  ->  archive/workbooks/
+20261030 CLEA2026.04 - Muni Growth Benchmarks v2.xlsx  ->  archive/workbooks/
+20261103 CLEA2026.04 - Muni Growth Benchmarks Results.xlsx  ->  archive/workbooks/
+261105 CLEA2026-04 Growth benchmark forecasts FY28-30 v3.xlsx  ->  archive/workbooks/
+app.R  ->  archive/scripts/
+population_growth.R  ->  archive/scripts/
+transition_rates.R  ->  archive/scripts/
+dashboard.py  ->  archive/scripts/
+lga_to_sa4.py  ->  archive/scripts/
+outputs  ->  archive/outputs

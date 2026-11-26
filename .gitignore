@@ -1,0 +1,6 @@
+./scraping/data/crawl-r-national/reports/*.pdf
+/scraping/data/crawl-r-national/reports
+/scraping/data/crawl-r/reports
+*.xlsx
+scraping/data/crawl-r-national/crawl_state.sqlite
+scraping/data/crawl-r/crawl_state.sqlite

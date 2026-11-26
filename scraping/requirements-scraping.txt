@@ -1,0 +1,5 @@
+beautifulsoup4==4.14.3
+httpx==0.28.1
+pypdf==6.6.0
+pytest==9.0.2
+fonttools==4.61.1

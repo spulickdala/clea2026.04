@@ -1,0 +1,119 @@
+{
+  "generated_at_utc": "2026-11-25T05:51:00.056632+00:00",
+  "tests": [
+    {
+      "command": [
+        "/Users/spulick/code/clea2026.04/scraping/.venv-python/bin/python",
+        "-m",
+        "pytest",
+        "tests/python",
+        "tests/integration",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_1.log",
+      "pass_lines": 0,
+      "pytest_passed": 62
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_seed.R"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_2.log",
+      "pass_lines": 0
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_classify.R"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_3.log",
+      "pass_lines": 12
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_cli.R"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_4.log",
+      "pass_lines": 5
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_integration.R"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_5.log",
+      "pass_lines": 20
+    },
+    {
+      "command": [
+        "Rscript",
+        "crawl_council_reports.R",
+        "coverage",
+        "--seeds",
+        "data/lgas/council_seeds.csv",
+        "--output-dir",
+        "reports/baseline_coverage",
+        "--start-year",
+        "2010",
+        "--end-year",
+        "2026"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_6.log",
+      "pass_lines": 0
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_rstudio.R",
+        "--unrelated-host-argument"
+      ],
+      "returncode": 0,
+      "log": "reports/verification_7.log",
+      "pass_lines": 5
+    }
+  ],
+  "all_commands_passed": true,
+  "seed_rows": 540,
+  "seed_audit_rows": 540,
+  "seed_counts_by_state": {
+    "NSW": 128,
+    "NT": 19,
+    "QLD": 78,
+    "SA": 68,
+    "TAS": 29,
+    "VIC": 79,
+    "WA": 139
+  },
+  "seed_statuses": {
+    "unvalidated": 472,
+    "needs_resolution": 68
+  },
+  "baseline_coverage_rows": 18360,
+  "baseline_statuses": {
+    "not_crawled": 18360
+  },
+  "input_source_sha256": {
+    "Council contacts list | Vic Councils.html": "3ae9ee9accc768c759dda2215a4adea7f36409b8a25cffbc3a9cb47c211e623f",
+    "Find your local council | LGA Tasmania.html": "3d42dcb5244795ff77be81dc912ae36ba6aa4319e8901156b4181eb7a0714594",
+    "Membership - LGANT.html": "71cac240e88d5a12c4a53a354f35081c3b2178b908261fafb6abb014128f1126",
+    "NSW Council Links.html": "5c787b7cf5fac68099992b9fdf29948050d9299cb443ededde3873815b9d18a0",
+    "SA councils list and map | LGA South Australia.html": "c7813d80804125833815b3c0af5a60c649d33d2f62fe8f13a7f8f261688448bf",
+    "Search the local government directory | Local Government, Water and Volunteers.html": "ad4939fd9ec916f9a8ceccb980029dad39fc6e965302319d1893f2a4fc6cb0c5",
+    "walga_lgas.pdf": "dfa77a07c616cc1fbe9552b97183ec82602cefdba76c507693d3d0fd4b1eb604"
+  },
+  "network_scope": "Only synthetic local HTTP fixtures were crawled. No council websites crawled or live seed validation performed.",
+  "limitations": [
+    "68 SA directory references unresolved",
+    "Current source listings are not a verified historical national council universe",
+    "No automatic OCR or browser-rendered discovery",
+    "PDF classification remains heuristic and conservative"
+  ]
+}

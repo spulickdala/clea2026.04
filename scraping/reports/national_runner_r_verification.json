@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-11-25T23:08:18.599752+00:00",
+  "tests": [
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_seed_redirects.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_1.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_runner_national.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_2.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_external_reports.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_3.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_seed.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_4.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_classify.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_5.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_cli.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_6.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_rstudio.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_7.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_runner.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_8.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_integration.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/national_runner_r_9.log"
+    }
+  ],
+  "all_passed": true,
+  "network_scope": "Synthetic local HTTP and runner control-flow fixtures only; no nationwide validation/crawl launched."
+}

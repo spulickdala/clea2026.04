@@ -1,0 +1,82 @@
+$checked_councils
+[1] 3
+
+$ready_councils
+[1] 2
+
+$needs_attention
+[1] 1
+
+$batches
+[1] 2
+
+$max_pages_per_council_per_batch
+[1] 2
+
+$manifest_rows
+[1] 0
+
+$downloaded_files
+[1] 0
+
+$verified_rows
+[1] 0
+
+$frontier_status
+$frontier_status$done
+[1] 2
+
+
+$output_dir
+[1] "/Users/spulick/.hermes/cache/scratch/national-runner-14fcc15e52647/output"
+
+$checked_at
+[1] "2026-11-25 23:08:02 UTC"
+
+PASS full-registry validation, ready/attention separation and bounded all-council batches
+$checked_councils
+[1] 3
+
+$ready_councils
+[1] 2
+
+$needs_attention
+[1] 1
+
+$batches
+[1] 1
+
+$max_pages_per_council_per_batch
+[1] 2
+
+$manifest_rows
+[1] 0
+
+$downloaded_files
+[1] 0
+
+$verified_rows
+[1] 0
+
+$frontier_status
+$frontier_status$done
+[1] 2
+
+
+$output_dir
+[1] "/Users/spulick/.hermes/cache/scratch/national-runner-14fcc15e52647/output"
+
+$checked_at
+[1] "2026-11-25 23:08:02 UTC"
+
+PASS resume can reuse checked registry without revalidation
+PASS invalid national budget fails before network
+PASS Source defaults to national workflow; pilot remains explicit
+Validating 3 candidate seeds; redirects follow the configured public-only policy.
+Ready: 2 councils; needs attention: 1. Failed/unresolved councils will not be crawled.
+All-council batch 1/2: up to 2 frontier items per council
+All-council batch 2/2: up to 2 frontier items per council
+Batch finished, not proof of complete historical coverage. Inspect coverage.csv, review_queue.csv and the needs-attention registry.
+Ready: 2 councils; needs attention: 1. Failed/unresolved councils will not be crawled.
+All-council batch 1/1: up to 2 frontier items per council
+Batch finished, not proof of complete historical coverage. Inspect coverage.csv, review_queue.csv and the needs-attention registry.

@@ -1,0 +1,1545 @@
+
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>Search the local government directory | Local Government, Water and Volunteers</title>
+
+<link rel="shortcut icon" href="https://www.dlgwv.qld.gov.au/_core/images/favicon.ico">
+
+
+<link rel="canonical" href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/search-the-local-government-directory" />
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.onload=null;this.removeAttribute('media');" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&display=swap">
+
+
+
+    
+        <link rel="stylesheet" href="https://www.dlgwv.qld.gov.au/_core/css/styles-v4.css?v=0.1.700">
+    
+
+
+
+
+
+    
+        <link rel="stylesheet" href="https://www.dlgwv.qld.gov.au/_config/css/theme-picker.css?v=0.1.1" data="theme-picker">
+    
+
+
+
+
+
+
+
+
+
+
+    <link rel="stylesheet" href="https://www.dlgwv.qld.gov.au/_config/css/custom-colours.css?v=0.1.0">
+
+
+
+
+    
+    <link href="https://www.dlgwv.qld.gov.au/_config/css/site.css?v=0.1.3" rel="stylesheet" data-filename="site.css">
+    
+
+
+
+
+
+
+<script src="https://kit.fontawesome.com/50102d402e.js" crossorigin="anonymous"></script>
+
+<meta name="robots" content="all">
+<meta name="asset.id" content="2098468">
+
+
+<!-- Social media - image //-->
+<meta property="og:image" content="https://www.dlgwv.qld.gov.au/__data/assets/image/0007/1897153/varieties/tablet.png?v=0.2.0" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "GovernmentOrganization",
+    "name": "Local Government, Water and Volunteers",
+    "url": "https://www.dlgwv.qld.gov.au",
+    "@id": "https://www.dlgwv.qld.gov.au/#organization",
+    "logo": {
+        "@type": "ImageObject",
+        "contentUrl": "https://www.dlgwv.qld.gov.au/_core/images/svg/qgov-logo-stacked.svg#qgovLogoStacked", 
+"description": "Queensland Government crest"
+    },
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Contact us",
+        "url": "https://www.dlgwv.qld.gov.au/contact"
+    },
+    "areaServed": {
+        "@type": "State",
+        "name": "Queensland",
+        "containedInPlace": {
+            "@type": "Country",
+            "name": "Australia"
+        }
+    },
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.dlgwv.qld.gov.au/search-results?collection=qdpi~sp-rdmw&form=&query={query}",
+        "query": "required"
+    },
+    "parentOrganization": {
+        "@type": "GovernmentOrganization",
+        "name": "Queensland Government",
+        "sameAs": "https://www.qld.gov.au/"
+    }
+}
+</script>    
+
+<script src="https://www.dlgwv.qld.gov.au/__data/assets/js_file/0009/1638945/global.js?v=0.7.3" defer></script>
+
+
+
+    <script
+        src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous">
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        
+    <!-- dlgwv silktide code custom JS -->
+    <script defer src="https://analytics.silktide.com/f5bf5a2894a776d532b86e0eba9c0c4e.js"></script>
+    <script>
+      (function (s,i,l,k,y) {
+        s[i] = s[i] || y;
+        s[l] = s[l] || [];
+        s[k] = function(e, p) { p = p || {}; p.event = e; s[l].push(p); };
+        s[k]('page_load');
+      })(window, 'stConfig', 'stEvents', 'silktide', {});
+    </script>
+
+    
+
+
+
+    
+        <!-- handlebars.js -->
+<script src="https://www.dlgwv.qld.gov.au/__data/assets/js_file/0011/2098685/handlebars.min-v4.7.7.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<!-- Google maps API - calls initGoogleMapsCallback() once loaded -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDHNrye9G1gH_ik9Pc_CnLT1jMYCceqe6w&libraries=geometry&libraries=places&callback=initGoogleMapsCallback" defer loading=async></script>
+
+<script>
+"use strict";
+
+let map;
+let features;
+let divisionFeatureMap = {};
+let currentDivisionFile;
+
+/* initialises the select 2 box used for the LGA dropdown */
+function initSelectBox(){
+     $('#councilSelectDropdown').select2({
+        placeholder: 'Select a Council'}).on('select2:select', function() {
+        document.querySelector('#addressField').value = ''
+        const selected = $('#councilSelectDropdown').select2('data')
+        //removeLGAloading()
+        loadSelectedCouncil(selected[0].id);
+    });
+}
+
+/* loads the selected council via id from the api
+    @param $id The api id for the council
+    NOTE: this may change once we have their API sorted
+*/
+function loadSelectedCouncil($id){
+    loadingCursor();
+    showLGAloading();
+    $.ajax({
+        url:'https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/lg-directory-config/get-lga-json?lgacode='+ $id
+    }).done(function(data){
+        updateSelectedCouncil(data)
+        removeLGAloading()
+        
+    }).fail(function(){
+        console.log("FAIL");
+    }).always(function(){
+        console.log("ALWAYS");
+    })
+}
+
+/**
+ * Requests details of council with provided feature ID from the server, passes results to callback
+ * @param {number} id ID of the feature the required council owns
+ */
+function loadSelectedCouncilByFeatureId(id) {
+    //loadingCursor();
+   
+    showLGAloading();
+    
+    // This will have to update when we get their api call
+    // $('#lga_content').addClass('loading');
+    
+    $.ajax({
+        url:'https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/lg-directory-config/get-lga-json?lgacode='+ id
+       
+    }).done(function(data){
+        
+        updateSelectedCouncil(data);
+        removeLGAloading()
+       // $('#lga_content').removeClass('loading');
+        showLGAContent();
+    }).fail(function(){
+        console.log("FAIL in #57656 - line 67");
+    }).always(function(){
+        //console.log("ALWAYS");
+    })
+}
+
+function getCouncilByLGAcode($code){
+    /*let matrixData = 'globals_asset_contents_raw:2098718^preg_replace:62291';*/
+    let matrixData = {"lgas":[{"name":"Aurukun Shire Council", "id":"15", "address_physical":"39 Kang Kang Road <br>AURUKUN <br>Queensland 4892", "address_postal":"39 Kang Kang Road <br>AURUKUN <br>Queensland 4892", "contact_phone":"07 4060 6800", "contact_fax":"07 4060 6191", "contact_url":"https://www.aurukun.qld.gov.au/", "contact_email":"council@aurukun.qld.gov.au", "image_assetid":"2098561", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098561/state_ASC.jpg", "divisions":"", "lga_code":"250", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Barbara Bandicootcha", "ceo":"Jack Dempsey", "acting_ceo":"", "councillors":"Craig Koomeeta, Delys Yunkaporta, Jayden Marrott, Kemuel Tamwoy"}, {"name":"Balonne Shire Council", "id":"49", "address_physical":"118 Victoria Street ST GEORGE Queensland 4487", "address_postal":"PO Box 201 ST GEORGE Queensland 4487", "contact_phone":"07 4620 8888", "contact_fax":"07 4060 6191", "contact_url":"https://www.balonne.qld.gov.au", "contact_email":"council@balonne.qld.gov.au", "image_assetid":"2098562", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098562/state_BalSC.jpg", "divisions":"", "lga_code":"300", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Samantha O\'Toole", "ceo":"", "acting_ceo":"David Burges", "councillors":"Bill Winks, Alex Benn, Richard Lomman, Robyn Fuhrmeister, Rodney Avery"}, {"name":"Banana Shire Council", "id":"77", "address_physical":"62 Valentine Plains Road BILOELA Queensland 4715", "address_postal":"PO Box 412 BILOELA Queensland 4715", "contact_phone":"07 4992 9500", "contact_fax":"", "contact_url":"https://www.banana.qld.gov.au", "contact_email":"enquiries@banana.qld.gov.au", "image_assetid":"2098563", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098563/state_BanSC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"370", "geo_division_assetid":"2098643", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0005/2098643/Banana_Wards_Divisions.json", "mayor":"Nev Ferrier", "ceo":"Justin Hancock", "acting_ceo":"", "councillors":"Brooke Leo, Colin Semple, John Ramsey, Judith Pender, Phillip Casey, Terri Boyce"}, {"name":"Barcaldine Regional Council", "id":"", "address_physical":"71 Ash Street BARCALDINE Queensland 4725", "address_postal":"PO box 191 BARCALDINE Queensland 4725", "contact_phone":"07 4651 5600", "contact_fax":"07 4651 1778", "contact_url":"https://www.barcaldinerc.qld.gov.au", "contact_email":"council@barc.qld.gov.au", "image_assetid":"2098565", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098565/state_BarRC.jpg", "divisions":"", "lga_code":"410", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Robert Chandler", "ceo":"Daniel Bradford", "acting_ceo":"", "councillors":"Colin Hansen, Daniel Arthur, Gary Peoples, Milynda Rogers, Rebecca Plumb, Thomas Gleeson"}, {"name":"Barcoo Shire Council", "id":"", "address_physical":"6 Perkins Street JUNDAH Queensland 4736", "address_postal":"PO Box 14 JUNDAH Queensland 4736", "contact_phone":"07 4658 6900", "contact_fax":"07 4658 6955", "contact_url":"https://www.barcoo.qld.gov.au", "contact_email":"shire@barcoo.qld.gov.au", "image_assetid":"2098566", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098566/state_BarSC.jpg", "divisions":"", "lga_code":"450", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Sally O\'Neil", "ceo":"David Wiskar", "acting_ceo":"", "councillors":"Andrew Miller, Dianne Pidgeon, Roger Batt, Tony Jackson"}, {"name":"Blackall-Tambo Regional Council", "id":"", "address_physical":"6 Coronation Street BLACKALL Queensland 4472", "address_postal":"PO Box 21 BLACKALL Queensland 4472", "contact_phone":"07 4621 6600", "contact_fax":"07 4657 8855", "contact_url":"https://www.btrc.qld.gov.au", "contact_email":"ceo@btrc.qld.gov.au", "image_assetid":"2098573", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098573/state_BTRC.jpg", "divisions":"", "lga_code":"760", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Andrew Martin", "ceo":"Mike Lollback", "acting_ceo":"", "councillors":"Boyd Johnstone, David Hardie, Grahame Schluter, Jane Scobie, Lindsay Russell, Pam Pullos"}, {"name":"Boulia Shire Council", "id":"", "address_physical":"Herbert\/Burke Streets BOULIA Queensland 4829", "address_postal":"Herbert\/Burke Streets BOULIA Queensland 4829", "contact_phone":"07 4746 3188", "contact_fax":"07 4746 3136", "contact_url":"https://www.boulia.qld.gov.au", "contact_email":"admin@boulia.qld.gov.au", "image_assetid":"2098568", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098568/state_BoSC.jpg", "divisions":"", "lga_code":"900", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Eric Britton", "ceo":"Shane Gray", "acting_ceo":"", "councillors":"Timothy Edgar, Jan Norton, Jack Neilson, Sam Beauchamp"}, {"name":"Brisbane City Council", "id":"", "address_physical":"Brisbane Square 266 George Street BRISBANE CITY Queensland 4000", "address_postal":"GPO Box 1434 BRISBANE CITY Queensland 4000", "contact_phone":"07 3403 8888", "contact_fax":"07 3403 9930", "contact_url":"https://www.brisbane.qld.gov.au", "contact_email":"", "image_assetid":"2098567", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098567/state_BCC.jpg", "divisions":"Bracken Ridge, Calamvale, Central, Chandler, Coorparoo, Deagon, Doboy, Enoggera, Forest Lake, Hamilton, Holland Park, Jamboree, Macgregor, Marchant, Mcdowall, Moorooka, Morningside, Northgate, Paddington, Pullenvale, Runcorn, Tennyson, The Gabba, The Gap, Walter Taylor, Wynnum-Manly", "lga_code":"1000", "geo_division_assetid":"2098644", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0006/2098644/Brisbane_Wards_Divisions.json", "mayor":"Adrian Schrinner", "ceo":"Kerrie Freeman", "acting_ceo":"", "councillors":"Sarah Hutton, Lisa Atwood, Greg Adermann, Sandy Landers, Fiona Cunningham, James Mackay, Tracy Davis, Kara Cook, Steve Toomey, Jared Cassidy, Angela Owen, Charles Strunk, Andrew Wines, David McLachlan, Fiona Hammond, Jonathan Sri, Kim Marx, Adam Allan, Krista Adams, Nicole Johnston, Peter Cumming, Peter Matic, Ryan Murphy, Steve Griffiths, Steven Huang, Vicki Howard"}, {"name":"Bulloo Shire Council", "id":"", "address_physical":"53 Dowling Street THARGOMINDAH Queensland 4492", "address_postal":"PO Box 46 THARGOMINDAH Queensland 4492", "contact_phone":"07 4621 8000", "contact_fax":"07 4655 3131", "contact_url":"https://www.bulloo.qld.gov.au", "contact_email":"Council@bulloo.qld.gov.au", "image_assetid":"2098572", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098572/state_BSC.jpg", "divisions":"", "lga_code":"1750", "geo_division_assetid":"", "geo_division_url":"", "mayor":"John Ferguson", "ceo":"Tiffany Dare", "acting_ceo":"", "councillors":"Vaughan Collins, Glyn Dare, Stewart Morton, Shirley Girdler"}, {"name":"Bundaberg Regional Council", "id":"", "address_physical":"190 Bourbong Street BUNDABERG CENTRAL Queensland 4670", "address_postal":"PO Box 3130 BUNDABERG CENTRAL Queensland 4670", "contact_phone":"1300 883 699", "contact_fax":"07 4150 5410", "contact_url":"https://www.bundaberg.qld.gov.au", "contact_email":"ceo@bundaberg.qld.gov.au", "image_assetid":"2098569", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0012/2098569/state_BRC.jpg", "divisions":"Division 1, Division 10, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"1820", "geo_division_assetid":"2098665", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0009/2098665/Bundaberg_Wards_Divisions.json", "mayor":"Helen Blackburn", "ceo":"Robert Williams", "acting_ceo":"", "councillors":"Steve Cooper, John Learmonth, Tracey McPhee, Tanya McLoughlin, Vince Habermann, May Mitchell, Jason Bartels, William (Bill) Trevor, Gregory Barnes, Wayne Honor"}, {"name":"Burdekin Shire Council", "id":"", "address_physical":"145 Young Street AYR Queensland 4807", "address_postal":"PO Box 974 AYR Queensland 4807", "contact_phone":"07 4783 9800", "contact_fax":"07 4783 9999", "contact_url":"https://www.burdekin.qld.gov.au", "contact_email":"burdekinsc@burdekin.qld.gov.au", "image_assetid":"2098570", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098570/state_BrdSC.jpg", "divisions":"", "lga_code":"1900", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Pierina Dalle Cort", "ceo":"Matthew Magin", "acting_ceo":"", "councillors":""}, {"name":"Burke Shire Council", "id":"", "address_physical":"Lot 65 Musgrave Street BURKETOWN Queensland 4830", "address_postal":"PO Box 90 BURKETOWN Queensland 4830", "contact_phone":"07 4745 5100", "contact_fax":"07 4745 5181", "contact_url":"https://www.burke.qld.gov.au", "contact_email":"Office@Burke.qld.gov.au", "image_assetid":"2098571", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098571/state_BrkSC.jpg", "divisions":"", "lga_code":"1950", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Ernie Camp", "ceo":"Zac Revere", "acting_ceo":"", "councillors":"Rosita Wade, John Clarke, John Yanner, Tonya Murray"}, {"name":"Cairns Regional Council", "id":"", "address_physical":"119-145 Spence St CAIRNS CITY Queensland 4870", "address_postal":"PO Box 359 CAIRNS CITY Queensland 4870", "contact_phone":"07 4044 3044", "contact_fax":"07 4044 3022", "contact_url":"https://www.cairns.qld.gov.au", "contact_email":"council@cairns.qld.gov.au", "image_assetid":"2098579", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098579/state_CRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"2080", "geo_division_assetid":"2098664", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0008/2098664/Cairns_Wards_Divisions.json", "mayor":"Amy Eden", "ceo":"Ken Gouldthorp", "acting_ceo":"", "councillors":"Rob Pyne, Amy Eden, Kristy Vallely, Rhonda Coghlan, Brett Moller, Brett Olds, Max O\'Halloran, Cathy Zeiger, Terry James"}, {"name":"Carpentaria Shire Council", "id":"", "address_physical":"29-33 Haig Street NORMANTON Queensland 4890", "address_postal":"PO Box 31 NORMANTON Queensland 4890", "contact_phone":"07 4745 2200", "contact_fax":"07 4745 1340", "contact_url":"https://www.carpentaria.qld.gov.au", "contact_email":"council@carpentaria.qld.gov.au", "image_assetid":"2098581", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098581/state_CSC.jpg", "divisions":"", "lga_code":"2250", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Lyall (Jack) Bawden", "ceo":"Anne Andrews", "acting_ceo":"", "councillors":"Rob Pyne, Amy Eden, Kristy Vallely, Rhonda Coghlan, Brett Moller, Brett Olds, Max O\'Halloran, Cathy Zeiger, Terry James"}, {"name":"Cassowary Coast Regional Council", "id":"", "address_physical":"70 Rankin St INNISFAIL Queensland 4860", "address_postal":"PO Box 887 INNISFAIL Queensland 4860", "contact_phone":"07 4030 2222", "contact_fax":"07 4061 4258", "contact_url":"https://www.cassowarycoast.qld.gov.au", "contact_email":"enquiries@cassowarycoast.qld.gov.au", "image_assetid":"2098575", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098575/state_CCRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"2260", "geo_division_assetid":"2098663", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0007/2098663/CassowaryCoast_Wards_Divisions.json", "mayor":"Teresa Millwood", "ceo":"Andrew Graffen", "acting_ceo":"", "councillors":"Barry Barnes, Teresa Millwood, Trudy Tschui, Nicholas Pervan, Jeffrey Baines"}, {"name":"Central Highlands Regional Council", "id":"", "address_physical":"65 Egerton Street EMERALD Queensland 4720", "address_postal":"PO Box 21 EMERALD Queensland 4720", "contact_phone":"1300 242 686", "contact_fax":"1300 242 687", "contact_url":"https://www.chrc.qld.gov.au", "contact_email":"enquiries@chrc.qld.gov.au", "image_assetid":"2098576", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098576/state_CHRC.jpg", "divisions":"", "lga_code":"2270", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Janice Moriarty", "ceo":"Jason Hoolihan", "acting_ceo":"", "councillors":"Joseph Burns, Janice Moriarty, Gai Sypher, Anne Carpenter, Natalie Curtis, Megan Daniels, Christine Rolfe, Charlie Brimblecombe"}, {"name":"Charters Towers Regional Council", "id":"", "address_physical":"12 Mosman Street CHARTERS TOWERS Queensland 4820", "address_postal":"PO Box 189 CHARTERS TOWERS Queensland 4820", "contact_phone":"07 4761 5300", "contact_fax":"07 4761 5344", "contact_url":"https://www.charterstowers.qld.gov.au", "contact_email":"ceo@charterstowers.qld.gov.au", "image_assetid":"2098582", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098582/state_CTRC.jpg", "divisions":"", "lga_code":"2310", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Elizabeth Schmidt", "ceo":"", "acting_ceo":"Martin Drydale", "councillors":"Bernie Robertson, Kate Hastie, Julie Mathews, Alan Barr, Frank Beveridge, Brett Maff, Mike Power, Sonia Bennetto, Mervyn (Roma) Bailey"}, {"name":"Cherbourg Aboriginal Shire Council", "id":"", "address_physical":"22 Barambah Avenue CHERBOURG Queensland 4605", "address_postal":"C\/- Post Office CHERBOURG Queensland 4605", "contact_phone":"07 4168 1866", "contact_fax":"07 4168 2727", "contact_url":"https://www.cherbourg.qld.gov.au", "contact_email":"ceo@cherbourg.qld.gov.au", "image_assetid":"2098574", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098574/state_CASC.jpg", "divisions":"", "lga_code":"2330", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Bruce Simpson", "ceo":"Chatur Zala", "acting_ceo":"", "councillors":"Frederick Cobbo, Leighton Costello, Bronwyn Douglas, Tom Langton"}, {"name":"Cloncurry Shire Council", "id":"", "address_physical":"38-46 Daintree Street CLONCURRY Queensland 4824", "address_postal":"PO Box 3 CLONCURRY Queensland 4824", "contact_phone":"07 4742 4100", "contact_fax":"07 4742 1712", "contact_url":"https://www.cloncurry.qld.gov.au", "contact_email":"council@cloncurry.qld.gov.au", "image_assetid":"2098577", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098577/state_ClSC.jpg", "divisions":"", "lga_code":"2450", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Greg Campbell", "ceo":"Tammy Parry", "acting_ceo":"", "councillors":"Nathan Keyes, Samuel Daniels, Vicky Campbell, Brad Rix, Dane Swalling"}, {"name":"Cook Shire Council", "id":"", "address_physical":"10 Furneaux St COOKTOWN Queensland 4895", "address_postal":"PO Box 3 COOKTOWN Queensland 4895", "contact_phone":"07 4069 5444", "contact_fax":"07 4069 5423", "contact_url":"https://www.cook.qld.gov.au/", "contact_email":"mail@cook.qld.gov.au", "image_assetid":"2098578", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0012/2098578/state_CoSC.jpg", "divisions":"", "lga_code":"2500", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Robyn Holmes", "ceo":"", "acting_ceo":"Heather Kelly", "councillors":"Peter Burns, Ross Logan, Marilyn Morris, John Dessmann, Larissa Hale, Robyn Holmes"}, {"name":"Croydon Shire Council", "id":"", "address_physical":"63 Samwell St CROYDON Queensland 4871", "address_postal":"PO Box 17 CROYDON Queensland 4871", "contact_phone":"07 4748 7100", "contact_fax":"07 4745 6147", "contact_url":"https://www.croydon.qld.gov.au", "contact_email":"admin@croydon.qld.gov.au", "image_assetid":"2098580", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098580/state_CrSC.jpg", "divisions":"", "lga_code":"2600", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Trevor Pickering", "ceo":"Jacqui Cresswell", "acting_ceo":"", "councillors":"Peter Garde, Jonathan Evans, Kim Gaynor, Wayne Bing Chew"}, {"name":"Diamantina Shire Council", "id":"", "address_physical":"17 Herbert Street BEDOURIE Queensland 4829", "address_postal":"17 Herbert Street BEDOURIE Queensland 4829", "contact_phone":"07 4746 1202", "contact_fax":"07 4746 1272", "contact_url":"https://www.diamantina.qld.gov.au", "contact_email":"admin@diamantina.qld.gov.au", "image_assetid":"2098585", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098585/state_DSC.jpg", "divisions":"", "lga_code":"2750", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Francis Murray", "ceo":"Julianne Meier", "acting_ceo":"", "councillors":"Francis Murray, Doug Cooms, Don Rayment, Stephen Cramer"}, {"name":"Doomadgee Aboriginal Shire Council", "id":"", "address_physical":"Sharp Street DOOMADGEE Queensland 4830", "address_postal":"Sharp Street DOOMADGEE Queensland 4830", "contact_phone":"07 4745 8351", "contact_fax":"07 4745 8390", "contact_url":"https://www.doomadgee.qld.gov.au", "contact_email":"ceo@doomadgee.qld.gov.au", "image_assetid":"2098583", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098583/state_DASC.jpg", "divisions":"", "lga_code":"2770", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Fredrick (Fred) O\'Keefe", "ceo":"Troy Fraser", "acting_ceo":"", "councillors":"Elijah Douglas, Myron Johnny, Antoinette Diamond, Athol Walden"}, {"name":"Douglas Shire Council", "id":"", "address_physical":"64-66 Front St MOSSMAN Queensland 4873", "address_postal":"PO Box 723 MOSSMAN Queensland 4873", "contact_phone":"07 4099 9444", "contact_fax":"07 4098 2902", "contact_url":"https://www.douglas.qld.gov.au", "contact_email":"enquiries@douglas.qld.gov.au", "image_assetid":"2098584", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098584/state_DoSC.jpg", "divisions":"", "lga_code":"2810", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Lisa Scomazzon", "ceo":"Scott Osman", "acting_ceo":"", "councillors":"Peter McKeown, Lisa Scomazzon, Roy Zammataro, Abigail Noli"}, {"name":"Etheridge Shire Council", "id":"", "address_physical":"St George St GEORGETOWN Queensland 4871", "address_postal":"PO Box 12 GEORGETOWN Queensland 4871", "contact_phone":"07 4079 9090", "contact_fax":"07 4062 1285", "contact_url":"https://www.etheridge.qld.gov.au", "contact_email":"info@etheridge.qld.gov.au", "image_assetid":"2098586", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098586/state_ESC.jpg", "divisions":"", "lga_code":"3100", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Barry Hughes", "ceo":"Louise Knol", "acting_ceo":"", "councillors":"Cameron Barnes, Joseph Haase, Laurell Royes, Tony Gallagher"}, {"name":"Flinders Shire Council", "id":"", "address_physical":"34 Gray Street HUGHENDEN Queensland 4821", "address_postal":"PO Box 274 HUGHENDEN Queensland 4821", "contact_phone":"0428 411 684", "contact_fax":"07 4741 1741", "contact_url":"https://www.flinders.qld.gov.au", "contact_email":"kylie.davies@flinders.qld.gov.au", "image_assetid":"2098588", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098588/state_FSC.jpg", "divisions":"", "lga_code":"3200", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Kate Peddle", "ceo":"Kylie Davies", "acting_ceo":"", "councillors":"Nicole Flute, Clarence Haydon, Trevor Mitchell, Kim (Clancy) Middleton, Kelly Carter, Authur (Bill) Bode"}, {"name":"Fraser Coast Regional Council", "id":"", "address_physical":"77 Tavistock Street Hervey Bay QLD 4655", "address_postal":"PO Box 1943 TORQUAY Queensland 4655", "contact_phone":"1300 794 929", "contact_fax":"07 4197 4455", "contact_url":"https://www.frasercoast.qld.gov.au", "contact_email":"enquiry@frasercoast.qld.gov.au", "image_assetid":"2098587", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0012/2098587/state_FCRC.jpg", "divisions":"Division 1, Division 10, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"3220", "geo_division_assetid":"2098662", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0006/2098662/FraserCoast_Wards_Divisions.json", "mayor":"George Seymour", "ceo":"Ms Mica Martin", "acting_ceo":"", "councillors":"George Seymour, Michelle Byrne, Philip Truscott, Paul Truscott, Daniel Sanderson, Michelle Govers, Lachlan Cosgrove, John Weiland, Denis Chapman, Sarah Souvlis (nee Faraj), Zane O\'Keefe"}, {"name":"Gladstone Regional Council", "id":"", "address_physical":"101 Goondoon Street GLADSTONE Queensland 4680", "address_postal":"PO Box 29 GLADSTONE Queensland 4680", "contact_phone":"07 4970 0700", "contact_fax":"07 4975 8500", "contact_url":"https://www.gladstone.qld.gov.au", "contact_email":"info@gladstonerc.qld.gov.au", "image_assetid":"2098591", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098591/state_GRC.jpg", "divisions":"", "lga_code":"3360", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Matt Burnett", "ceo":"Leisa Dowling", "acting_ceo":"", "councillors":"Darryl Branthwaite, Chris Cameron, Natalia Muszkat, Glenn Churchill, Kahn Goodluck, Desley O\'Grady, Chris (CT) Trevor, Rick Hansen"}, {"name":"Gold Coast City Council", "id":"", "address_physical":"135 Bundall Road BUNDALL Queensland 4217", "address_postal":"PO Box 5042 GOLD COAST MC 9726", "contact_phone":"07 5629 5629", "contact_fax":"07 5596 3653", "contact_url":"https://www.goldcoast.qld.gov.au", "contact_email":"mail@goldcoast.qld.gov.au", "image_assetid":"2098589", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098589/state_GCCC.jpg", "divisions":"Division 1, Division 10, Division 11, Division 12, Division 13, Division 14, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"3430", "geo_division_assetid":"2098661", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0005/2098661/GoldCoast_Wards_Divisions.json", "mayor":"Tom Tate", "ceo":"", "acting_ceo":"Paul Callander", "councillors":"Mark Hammel, Brooke Patterson, Ryan Bayldon-Lumsden, Darren Taylor, Robert (Bob) La Castra, Cameron Caldwell, Gail O\'Neill, Daphne McDonald, Donna Gates, Glenn Tozer, Pauline Young, Herman Vorster, Peter Young, William Owen-Jones"}, {"name":"Goondiwindi Regional Council", "id":"", "address_physical":"4 McLean Street GOONDIWINDI Queensland 4390", "address_postal":"Locked Mail Bag 7 INGLEWOOD Queensland 4387", "contact_phone":"07 4671 7400", "contact_fax":"07 4671 7433", "contact_url":"https://www.grc.qld.gov.au/", "contact_email":"mail@grc.qld.gov.au", "image_assetid":"2098590", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098590/state_GoRC.jpg", "divisions":"", "lga_code":"3610", "geo_division_assetid":"", "geo_division_url":"", "mayor":"The Honourable Lawrence Springborg", "ceo":"Carl Manton", "acting_ceo":"", "councillors":"Susan Kelly, Phillip O\'Shea, Jason Watts, Lachlan Brennan, Rick Kearney, Rob MacKenzie"}, {"name":"Gympie Regional Council", "id":"", "address_physical":"242 Mary Street GYMPIE Queensland 4570", "address_postal":"PO Box 155 GYMPIE Queensland 4570", "contact_phone":"1300 307 800", "contact_fax":"07 5481 0801", "contact_url":"https://www.gympie.qld.gov.au", "contact_email":"council@gympie.qld.gov.au", "image_assetid":"2098592", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098592/state_GyRC.jpg", "divisions":"", "lga_code":"3620", "geo_division_assetid":"2098660", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0004/2098660/Gympie_Wards_Divisions.json", "mayor":"Glen Hartwig", "ceo":"Robert Jennings", "acting_ceo":"", "councillors":"Jess Milne, Dolly Jensen, Shane Waldock, Bruce Devereaux, Warren Polley, Dan Stewart, Hilary Smerdon, Bob Fredman"}, {"name":"Hinchinbrook Shire Council", "id":"", "address_physical":"25 Lannercost Street INGHAM Queensland 4850", "address_postal":"PO Box 366 INGHAM Queensland 4850", "contact_phone":"07 4776 4600", "contact_fax":"07 4776 3233", "contact_url":"https://www.hinchinbrook.qld.gov.au", "contact_email":"council@hinchinbrook.qld.gov.au", "image_assetid":"2098593", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098593/state_HSC.jpg", "divisions":"", "lga_code":"3800", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Ramon Jayo", "ceo":"Mary-Anne Uren", "acting_ceo":"", "councillors":"Andrew Cripps, Donna Marbelli, Mary Brown, Andrew Lancini, Kate Milton, Wallis (Wally) Skinner"}, {"name":"Hope Vale Aboriginal Shire Council", "id":"", "address_physical":"1 Muni St HOPE VALE Queensland 4895", "address_postal":"1 Muni St HOPE VALE Queensland 4895", "contact_phone":"07 4083 8000", "contact_fax":"07 4060 9331", "contact_url":"https://www.hopevale.qld.gov.au", "contact_email":"info@hopevale.qld.gov.au", "image_assetid":"2098594", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098594/state_HVASC.jpg", "divisions":"", "lga_code":"3830", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Bruce Gibson", "ceo":"Mr Lew Rojahn", "acting_ceo":"", "councillors":"Allison Michael, Bruce Woibo, Keithean Bowen, Barry Bowen"}, {"name":"Ipswich City Council", "id":"", "address_physical":"1 Nicholas Street IPSWICH Queensland 4305", "address_postal":"PO Box 191 IPSWICH Queensland 4305", "contact_phone":"07 3810 6666", "contact_fax":"07 3810 6731", "contact_url":"https://www.ipswich.qld.gov.au", "contact_email":"council@ipswich.qld.gov.au", "image_assetid":"2098595", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098595/state_ICC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4", "lga_code":"3960", "geo_division_assetid":"2098659", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0012/2098659/Ipswich_Wards_Divisions.json", "mayor":"Teresa Harding", "ceo":"Sonia Cooper", "acting_ceo":"", "councillors":"Jacob Madsen, Sheila Ireland, Nicole Jonic, Russell Milligan, Kate Kunzelmann, Andrew Fechner, Marnie Doyle, Paul Tully"}, {"name":"Isaac Regional Council", "id":"", "address_physical":"Grosvenor Complex Batchelor Parade MORANBAH Queensland 4744", "address_postal":"PO Box 97 MORANBAH Queensland 4744", "contact_phone":"1300 472 227", "contact_fax":"07 4941 8666", "contact_url":"https://www.isaac.qld.gov.au", "contact_email":"records@isaac.qld.gov.au", "image_assetid":"2098596", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0012/2098596/state_IRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8", "lga_code":"3980", "geo_division_assetid":"2098658", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0011/2098658/Isaac_Wards_Divisions.json", "mayor":"Kelly Vea Vea", "ceo":"Cale Dendle", "acting_ceo":"", "councillors":"Gregory Austen, Sandra Moffat, Simon West, Vivenne Coleman, Carolyn Moriarty, Gina Lacey, Jane Pickels, Kelly Vea Vea"}, {"name":"Kowanyama Aboriginal Shire Council", "id":"", "address_physical":"30 Chapman Rd KOWANYAMA Queensland 4892", "address_postal":"PO Box 30 KOWANYAMA Queensland 4892", "contact_phone":"07 4083 7100", "contact_fax":"07 4040 4556", "contact_url":"https://www.kowanyama.qld.gov.au", "contact_email":"admin@kowanyama.qld.gov.au", "image_assetid":"2098597", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098597/state_KASC.jpg", "divisions":"", "lga_code":"4420", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Territa Dick", "ceo":"Mark Crawley", "acting_ceo":"", "councillors":"Teddy Bernard, Cameron Josiah, Jacob Elroy,Josiah, David Jack"}, {"name":"Livingstone Shire Council", "id":"", "address_physical":"25 Normanby Street YEPPOON Queensland 4703", "address_postal":"PO Box 2292 YEPPOON Queensland 4703", "contact_phone":"1300 790 919", "contact_fax":"07 4836 4776", "contact_url":"https://www.livingstone.qld.gov.au", "contact_email":"enquiries@livingstone.qld.gov.au", "image_assetid":"2098601", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098601/state_LSC.jpg", "divisions":"", "lga_code":"4530", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Adam Belot", "ceo":"Thomas Upton", "acting_ceo":"", "councillors":"Pat Eastwood, Andrea Friend, Adam Belot, Glenda Mather, Nigel Hutton, Rhodes Watson"}, {"name":"Lockhart River Aboriginal Shire Council", "id":"", "address_physical":"Maathvy St LOCKHART RIVER Queensland 4892", "address_postal":"C\/- Post Office LOCKHART RIVER Queensland 4892", "contact_phone":"07 4060 7144", "contact_fax":"07 4060 7139", "contact_url":"https://lockhart.qld.gov.au/", "contact_email":"Reception@lockhart.qld.gov.au", "image_assetid":"2098599", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098599/state_LRASC.jpg", "divisions":"", "lga_code":"4570", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Wayne Butcher", "ceo":"David Clarke", "acting_ceo":"", "councillors":"Karen Koko, Alistair Bowie, Dorothy Hobson, Norman Bally"}, {"name":"Lockyer Valley Regional Council", "id":"", "address_physical":"26 Railway Street GATTON Queensland 4343", "address_postal":"PO Box 82 GATTON Queensland 4343", "contact_phone":"1300 005 872", "contact_fax":"07 5462 3269", "contact_url":"https://www.lockyervalley.qld.gov.au", "contact_email":"mailbox@lvrc.qld.gov.au", "image_assetid":"2098602", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098602/state_LVRC.jpg", "divisions":"", "lga_code":"4580", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Tanya Milligan", "ceo":"Nick Hauser", "acting_ceo":"", "councillors":"Rick Vela, Brett Qualischefski, Michael Hagan, Jason Cook, Chris Wilson, Janice Holstein"}, {"name":"Logan City Council", "id":"", "address_physical":"150 Wembley Road LOGAN CENTRAL Queensland 4114", "address_postal":"PO Box 3226 LOGAN CITY DC Queensland 4114", "contact_phone":"07 3412 3412", "contact_fax":"07 3412 3444", "contact_url":"https://www.logan.qld.gov.au", "contact_email":"council@logan.qld.gov.au", "image_assetid":"2098598", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098598/state_LCC.jpg", "divisions":"Division 1, Division 10, Division 11, Division 12, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"4590", "geo_division_assetid":"2098657", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0010/2098657/Logan_Wards_Divisions.json", "mayor":"Johnathan (Jon) Raven", "ceo":"Darren Scott", "acting_ceo":"", "councillors":"Teresa Lane, Mindy Russell, Tony Hall, Tim Frazer, Jacob Heremaia, Scott Bannan, Miriam Stemp, Natalie Willcocks, Karen Murphy, Laurie Koranski, Jon Raven, Lisa Bradley"}, {"name":"Longreach Regional Council", "id":"", "address_physical":"96 Eagle Street LONGREACH Queensland 4730", "address_postal":"PO Box 472 LONGREACH Queensland 4730", "contact_phone":"07 4658 4111", "contact_fax":"", "contact_url":"https://www.longreach.qld.gov.au", "contact_email":"council@longreach.qld.gov.au", "image_assetid":"2098600", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098600/state_LRC.jpg", "divisions":"", "lga_code":"4710", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Anthony Rayner", "ceo":"Brett Walsh", "acting_ceo":"", "councillors":"Tracy Hatch, Dale Bignell, Leonie Nunn, Tony Martin, Anthony Emslie, Trevor Smith"}, {"name":"Mackay Regional Council", "id":"", "address_physical":"Sir Albert Abbott Administration Building 73 Gordon Street MACKAY Queensland 4740", "address_postal":"PO Box 41 MACKAY Queensland 4740", "contact_phone":"1300 622 529", "contact_fax":"07 4944 2400", "contact_url":"https://www.mackay.qld.gov.au", "contact_email":"council@mackay.qld.gov.au", "image_assetid":"2098603", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098603/state_MacRC.jpg", "divisions":"", "lga_code":"4770", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Greg Williamson", "ceo":"Gerard Carlyon", "acting_ceo":"", "councillors":"Michelle Green, Belinda Hassan, Alison Jones, Russell Seymour, Pauline Townsend, Justin Englert, Fran Mann, Karen May, Martin Bella, Laurence Bonaventura"}, {"name":"Mapoon Aboriginal Shire Council", "id":"", "address_physical":"Red Beach Rd MAPOON Queensland 4874", "address_postal":"PO Box 213 WEIPA Queensland 4874", "contact_phone":"07 4082 5200", "contact_fax":"07 4090 9128", "contact_url":"https://www.mapoon.qld.gov.au", "contact_email":"mapoon.admin@mapoon.qld.gov.au", "image_assetid":"2098605", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0003/2098605/state_MASC.jpg", "divisions":"", "lga_code":"4830", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Ronaldo Guivarra", "ceo":"Mr Chad King", "acting_ceo":"", "councillors":"Dawn Braun, Daphne De Jersey, Cameron Hudson, Kiri Tabuai"}, {"name":"Maranoa Regional Council", "id":"", "address_physical":"Corner Quintin & Bungil Streets ROMA Queensland 4455", "address_postal":"PO Box 620 ROMA Queensland 4455", "contact_phone":"1300 007 662", "contact_fax":"07 4624 6990", "contact_url":"https://www.maranoa.qld.gov.au", "contact_email":"council@maranoa.qld.gov.au", "image_assetid":"2098604", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098604/state_MarRC.jpg", "divisions":"", "lga_code":"4860", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Wendy Taylor", "ceo":"Robert Hayward", "acting_ceo":"", "councillors":"Julie Guthrie, Mark Edwards, Wendy Taylor, John Birkett, Wayne Ladbrook, Joh Hancock, Geoff McMullen, Cameron O\'Neil"}, {"name":"Mareeba Shire Council", "id":"", "address_physical":"65 Rankin St MAREEBA Queensland 4880", "address_postal":"PO Box 154 MAREEBA Queensland 4880", "contact_phone":"1300 308 461", "contact_fax":"07 4092 3323", "contact_url":"https://www.msc.qld.gov.au", "contact_email":"info@msc.qld.gov.au", "image_assetid":"2098606", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098606/state_MbaSC.jpg", "divisions":"", "lga_code":"4880", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Angela Toppin", "ceo":"Peter Franks", "acting_ceo":"", "councillors":"Danny Bird, Mario Mlikota, Locky Bensted, Kevin Davies, Lenore Wyatt, Mary Graham"}, {"name":"McKinlay Shire Council", "id":"", "address_physical":"29 Burke Street JULIA CREEK Queensland 4823", "address_postal":"PO Box 177 JULIA CREEK Queensland 4823", "contact_phone":"07 4746 7166", "contact_fax":"07 4746 7549", "contact_url":"https://www.mckinlay.qld.gov.au", "contact_email":"reception@mckinlay.qld.gov.au", "image_assetid":"2098609", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098609/state_McSC.jpg", "divisions":"", "lga_code":"4800", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Janene Fegan", "ceo":"Trevor Williams", "acting_ceo":"", "councillors":"John Lynch, Tim Pratt, Shauna Royes, Janene Fegan"}, {"name":"Moreton Bay City Council", "id":"", "address_physical":"220 Gympie Road STRATHPINE Queensland 4500", "address_postal":"PO Box 159 CABOOLTURE Queensland 4510", "contact_phone":"07 3205 0555", "contact_fax":"", "contact_url":"https://www.moretonbay.qld.gov.au", "contact_email":"mbrc@moretonbay.qld.gov.au", "image_assetid":"2098607", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098607/state_MBRC.jpg", "divisions":"Division 1, Division 10, Division 11, Division 12, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"5010", "geo_division_assetid":"2098656", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0009/2098656/MoretonBay_Wards_Divisions.json", "mayor":"Peter Flannery", "ceo":"Scott Waters", "acting_ceo":"", "councillors":"Mark Booth, Jodie Shipway, Sandra Ruck, Catherine Tonks, Anthony Latter, Brooke Savige, Adam Hain, Matthew Constance, Darren Grimwade, Karl Winchester, Mick Gillam, Yvonne Barlow"}, {"name":"Mornington Shire Council", "id":"", "address_physical":"Cnr Lardil and Jinkiya Streets, GUNUNA Queensland 4892", "address_postal":"Mission Road MORNINGTON ISLAND Queensland 4871", "contact_phone":"07 4745 7800", "contact_fax":"07 4745 7275", "contact_url":"https://www.mornington.qld.gov.au", "contact_email":"info@mornington.qld.gov.au", "image_assetid":"2098611", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098611/state_MoSC.jpg", "divisions":"", "lga_code":"5250", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Richard Sewter", "ceo":"Gary Uhlmann", "acting_ceo":"", "councillors":"David Barnes, Dwayne Rogers, Roxanne Thomas, Bob Thompson"}, {"name":"Mount Isa City Council", "id":"", "address_physical":"23 West Street MOUNT ISA CITY Queensland 4825", "address_postal":"PO Box 815 MOUNT ISA CITY Queensland 4825", "contact_phone":"07 4747 3200", "contact_fax":"07 4747 3209", "contact_url":"https://www.mountisa.qld.gov.au", "contact_email":"city@mountisa.qld.gov.au", "image_assetid":"2098610", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098610/state_MICC.jpg", "divisions":"", "lga_code":"5300", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Peta MacRae", "ceo":"", "acting_ceo":"Tim Rose", "councillors":"Peta MacRae, Phil Barwick, Paul Stretton, Mick Tully, George Fortune, Kim Coghlan"}, {"name":"Murweh Shire Council", "id":"", "address_physical":"PO Box 63 CHARLEVILLE Queensland 4470", "address_postal":"95-101 Alfred Street CHARLEVILLE Queensland 4470", "contact_phone":"07 4656 8355", "contact_fax":"07 4656 8399", "contact_url":"https://www.murweh.qld.gov.au", "contact_email":"ceo@murweh.qld.gov.au", "image_assetid":"2098612", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098612/state_MuSC.jpg", "divisions":"", "lga_code":"5600", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Shaun Radnedge", "ceo":"Bruce Scott", "acting_ceo":"", "councillors":"Michael McKellar, Paul Taylor, Peter Alexander, Robert Eckel"}, {"name":"Napranum Aboriginal Shire Council", "id":"", "address_physical":"412 Moun-Ding St NAPRANUM Queensland 4874", "address_postal":"PO Box 538 Napranum Via Weipa WEIPA Queensland 4874", "contact_phone":"07 4090 5600", "contact_fax":"07 4069 7445", "contact_url":"https://www.napranum.qld.gov.au", "contact_email":"ceo@napranum.qld.gov.au", "image_assetid":"2098640", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098640/state_NASC.jpg", "divisions":"", "lga_code":"5670", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Roy Chevathen", "ceo":"Mr Mark Kelleher", "acting_ceo":"", "councillors":"Roy Chevathen, Margie Adidi, Kaylene Jawai, Egito Mairu"}, {"name":"Noosa Shire Council", "id":"", "address_physical":"9 Pelican Street TEWANTIN Queensland 4565", "address_postal":"PO Box 141 TEWANTIN Queensland 4565", "contact_phone":"07 5329 6500", "contact_fax":"07 5329 6501", "contact_url":"https://www.noosa.qld.gov.au", "contact_email":"mail@noosa.qld.gov.au", "image_assetid":"2098616", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098616/state_NSC.jpg", "divisions":"", "lga_code":"5740", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Frank Wilkie", "ceo":"Larry Sengstock", "acting_ceo":"", "councillors":"Karen Finzel, Amelia Lorentson, Tom Wegener, Brian Stockwell, Frank Wilkie, Joseph Jurisevic"}, {"name":"North Burnett Regional Council", "id":"", "address_physical":"34-36 Capper Street GAYNDAH Queensland 4625", "address_postal":"PO Box 390 GAYNDAH Queensland 4625", "contact_phone":"1300 696 272", "contact_fax":"07 4161 1425", "contact_url":"https://www.northburnett.qld.gov.au", "contact_email":"admin@northburnett.qld.gov.au", "image_assetid":"2098613", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098613/state_NBRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"5760", "geo_division_assetid":"2098655", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0008/2098655/NorthBurnett_Wards_Divisions.json", "mayor":"Lez Hotz", "ceo":"Craig Matheson", "acting_ceo":"", "councillors":"Melinda Jones, Les Hotz, Susan Payne, Dael Giddins, Michael Dingle, Robert Radel, Kingsley Mesner"}, {"name":"Northern Peninsula Area Regional Council", "id":"", "address_physical":"180 Adidi St BAMAGA Queensland 4876", "address_postal":"PO Box 200 BAMAGA Queensland 4876", "contact_phone":"07 4090 4100", "contact_fax":"07 4069 3264", "contact_url":"https://www.nparc.qld.gov.au", "contact_email":"info@nparc.qld.gov.au", "image_assetid":"2098615", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098615/state_NPARC.jpg", "divisions":"", "lga_code":"5780", "geo_division_assetid":"2098654", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0007/2098654/NorthernPeninsula_Wards_Divisions.json", "mayor":"Robert Poi Poi", "ceo":"", "acting_ceo":"Dalassa Yorkston", "councillors":"Rob Tamwoy, Kitty Gebadi, Eric Cottis, Gina Nona"}, {"name":"Palm Island Aboriginal Shire Council", "id":"", "address_physical":"1 Main Street PALM ISLAND Queensland 4816", "address_postal":"1 Main Street PALM ISLAND Queensland 4816", "contact_phone":"07 4770 1177", "contact_fax":"07 4770 1241", "contact_url":"http://www.palmcouncil.qld.gov.au", "contact_email":"reception@palmcouncil.qld.gov.au", "image_assetid":"2098618", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098618/state_PIASC.jpg", "divisions":"", "lga_code":"5790", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Alfred Lacey", "ceo":"", "acting_ceo":"Emma Bradbury", "councillors":"Andrew Castors, Derek Haines, Andrea Kyle-Sailor, Deniece Geia"}, {"name":"Paroo Shire Council", "id":"", "address_physical":"PO Box 75 CUNNAMULLA Queensland 4490", "address_postal":"Cnr Louise & Stockyard Street CUNNAMULLA Queensland 4490", "contact_phone":"07 4655 8400", "contact_fax":"07 4655 1647", "contact_url":"https://www.paroo.qld.gov.au", "contact_email":"council@paroo.qld.gov.au", "image_assetid":"2098619", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098619/state_PSC.jpg", "divisions":"", "lga_code":"5800", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Suzette Beresford", "ceo":"", "acting_ceo":"Neil Polglase", "councillors":"Rick Brain, James Clark, Patricia Jordan, Joann Woodcroft"}, {"name":"Pormpuraaw Aboriginal Shire Council", "id":"", "address_physical":"24 Thinraathin St PORMPURAAW Queensland 4871", "address_postal":"C\/- Post Office PORMPURAAW Queensland 4871", "contact_phone":"07 4060 4600", "contact_fax":"07 4060 4653", "contact_url":"https://www.pormpuraaw.qld.gov.au", "contact_email":"admin@pormpuraaw.qld.gov.au", "image_assetid":"2098617", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098617/state_PASC.jpg", "divisions":"", "lga_code":"6070", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Ralph Kendall", "ceo":"Janelle Menzies", "acting_ceo":"", "councillors":"Andrea Foote, George Conrad, Ronald Kingi, Tim Koo-Aga"}, {"name":"Quilpie Shire Council", "id":"", "address_physical":"PO Box 57 QUILPIE Queensland 4480", "address_postal":"50 Brolga Street QUILPIE Queensland 4480", "contact_phone":"07 4656 0500", "contact_fax":"07 4656 1441", "contact_url":"https://www.quilpie.qld.gov.au", "contact_email":"admin@quilpie.qld.gov.au", "image_assetid":"2098620", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098620/state_QSC.jpg", "divisions":"", "lga_code":"6150", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Ben Hall", "ceo":"", "acting_ceo":"Julie Reitano", "councillors":"Lynette Barnes, Roger Volz, Bruce Paulsen, Jenny Hewson"}, {"name":"Redland City Council", "id":"", "address_physical":"Cnr Bloomfield & Middle Streets CLEVELAND Queensland 4163", "address_postal":"PO Box 21 CLEVELAND Queensland 4163", "contact_phone":"07 3829 8999", "contact_fax":"07 3829 8765", "contact_url":"https://www.redland.qld.gov.au", "contact_email":"rcc@redland.qld.gov.au", "image_assetid":"2098621", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098621/state_RCC.jpg", "divisions":"Division 1, Division 10, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"6250", "geo_division_assetid":"2098653", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0006/2098653/Redland_Wards_Divisions.json", "mayor":"Jocelyn Mitchell", "ceo":"Louise Rusan", "acting_ceo":"", "councillors":"Adelia Berridge, Rowanne McKenzie, Peter Mitchell, Paul Golle, Tracey Huges, Julie Talty, Lance Hewlett, Mark Edwards, Paul Bishop, Wendy Boglary"}, {"name":"Richmond Shire Council", "id":"", "address_physical":"52 Goldring Street RICHMOND Queensland 4740", "address_postal":"Po Box 18 RICHMOND Queensland 4740", "contact_phone":"07 4741 3277", "contact_fax":"07 4768 6232", "contact_url":"https://www.richmond.qld.gov.au", "contact_email":"enquiries@richmond.qld.gov.au", "image_assetid":"2098623", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0003/2098623/state_RSC.jpg", "divisions":"", "lga_code":"6300", "geo_division_assetid":"", "geo_division_url":"", "mayor":"John Wharton", "ceo":"Peter Bennett", "acting_ceo":"", "councillors":"Bethea Pattel, Clay Kennedy, June Kuhl, Patsy-Ann Fox, Nick Buick, Sharreen Johnston"}, {"name":"Rockhampton Regional Council", "id":"", "address_physical":"232 Bolsover Street ROCKHAMPTON CITY Queensland 4700", "address_postal":"PO Box 1860 ROCKHAMPTON CITY Queensland 4700", "contact_phone":"1300 225 577", "contact_fax":"07 4936 8862", "contact_url":"https://www.rockhamptonregion.qld.gov.au", "contact_email":"enquiries@rrc.qld.gov.au", "image_assetid":"2098622", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098622/state_RRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7", "lga_code":"6370", "geo_division_assetid":"2098652", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0005/2098652/Rockhampton_Wards_Divisions.json", "mayor":"Tony Williams", "ceo":"Evan Pardon", "acting_ceo":"", "councillors":"Donna Kirkland, Shane Latcham, Drew Wickerson, Cherie Rutherford, Ellen Smith, Neil Fisher, Grant Mathers"}, {"name":"Scenic Rim Regional Council", "id":"", "address_physical":"82 Brisbane Street BEAUDESERT Queensland 4285", "address_postal":"PO Box 25 BEAUDESERT Queensland 4285", "contact_phone":"07 5540 5111", "contact_fax":"07 5540 5103", "contact_url":"https://www.scenicrim.qld.gov.au", "contact_email":"mail@scenicrim.qld.gov.au", "image_assetid":"2098627", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098627/state_SRRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"6510", "geo_division_assetid":"2098651", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0004/2098651/ScenicRim_Wards_Divisions.json", "mayor":"Tom Sharp", "ceo":"David Keenan", "acting_ceo":"", "councillors":"Marshall Chalk, Jeffrey (Jeff) McConnell, Michael Enright, Duncan McInnes, Virginia West"}, {"name":"Somerset Regional Council", "id":"", "address_physical":"2 Redbank Street ESK Queensland 4312", "address_postal":"PO Box 117 ESK Queensland 4312", "contact_phone":"07 5424 4000", "contact_fax":"07 5424 4099", "contact_url":"https://www.somerset.qld.gov.au", "contact_email":"mail@somerset.qld.gov.au", "image_assetid":"2098626", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098626/state_SRC.jpg", "divisions":"", "lga_code":"6580", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Jason Wendt", "ceo":"Andrew Johnson", "acting_ceo":"", "councillors":"Kylee Isidro, Jason Wendt, Bob Whalley, Cheryl Gaedtke, Sean Choat, Helen Brieschke"}, {"name":"South Burnett Regional Council", "id":"", "address_physical":"45 Glendon Street KINGAROY Queensland 4610", "address_postal":"PO Box 336 KINGAROY Queensland 4610", "contact_phone":"07 4189 9100", "contact_fax":"07 4162 4806", "contact_url":"https://www.southburnett.qld.gov.au", "contact_email":"info@southburnett.qld.gov.au", "image_assetid":"2098624", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098624/state_SBRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"6630", "geo_division_assetid":"2098650", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0003/2098650/SouthBurnett_Wards_Divisions.json", "mayor":"Kathy Duff", "ceo":"Mark Pitt", "acting_ceo":"", "councillors":"Kirstie Schumacher, Scott Henschen, Jane Erkens, Gavin Jones, Danita Potter, Kathy Duff"}, {"name":"Southern Downs Regional Council", "id":"", "address_physical":"64 Fitzroy Street WARWICK Queensland 4370", "address_postal":"PO Box 26 WARWICK Queensland 4370", "contact_phone":"1300 697 372", "contact_fax":"07 4661 0333", "contact_url":"https://www.sdrc.qld.gov.au", "contact_email":"mail@sdrc.qld.gov.au", "image_assetid":"2098625", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098625/state_SDRC.jpg", "divisions":"", "lga_code":"6660", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Melissa Hamilton", "ceo":"Rachel Brophy", "acting_ceo":"", "councillors":"Ross Bartley, Andrew Gale, Marco Gliori, Cynthia McDonald, Stephen Tancred, Sheryl Windle, Cameron Gow, Jo McNally"}, {"name":"Sunshine Coast Regional Council", "id":"", "address_physical":"Cnr Currie & Bury Street NAMBOUR Queensland 4560", "address_postal":"Locked Bag 72 Sunshine Coast Mail Center NAMBOUR Queensland 4560", "contact_phone":"07 5475 7272", "contact_fax":"07 5475 7277", "contact_url":"https://www.sunshinecoast.qld.gov.au", "contact_email":"mail@sunshinecoast.qld.gov.au", "image_assetid":"2098639", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098639/state_SCRC.jpg", "divisions":"Division 1, Division 10, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"6720", "geo_division_assetid":"2098649", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0011/2098649/SunshineCoast_Wards_Divisions.json", "mayor":"Rosanna Natoli", "ceo":"John Baker", "acting_ceo":"", "councillors":"Terry Landsberg, Joe Natoli, Winston Johnston, Maria Suarez, David Law, Christian Dickson, Jason O\'Pray, Peter Cox, Rick Baberowski, Ted Hungerford"}, {"name":"Tablelands Regional Council", "id":"", "address_physical":"45 Mabel St ATHERTON Queensland 4883", "address_postal":"PO Box 573 ATHERTON Queensland 4883", "contact_phone":"1300 362 242", "contact_fax":"07 4091 4300", "contact_url":"https://www.trc.qld.gov.au", "contact_email":"info@trc.qld.gov.au", "image_assetid":"2098628", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098628/state_TaRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"6820", "geo_division_assetid":"2098648", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0010/2098648/Tablelands_Wards_Divisions.json", "mayor":"Kevin Cardew", "ceo":"Dr Nikola Stepanov", "acting_ceo":"", "councillors":"Kevin Cardew, Annette Haydon, Dave Bilney, David Clifton, Peter Hodge, Bernie Wilce"}, {"name":"Toowoomba Regional Council", "id":"", "address_physical":"541 Ruthven St TOOWOOMBA CITY Queensland 4350", "address_postal":"PO Box 3021 TOOWOOMBA CITY Queensland 4350", "contact_phone":"07 4688 6611", "contact_fax":"", "contact_url":"https://www.tr.qld.gov.au", "contact_email":"info@tr.qld.gov.au", "image_assetid":"2098630", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0010/2098630/state_ToRC.jpg", "divisions":"", "lga_code":"6910", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Geoff McDonald", "ceo":"Salvatore Petroccitto", "acting_ceo":"", "councillors":"Bill Cahill, Timothy McMahon, Kerry Shine, Melissa Taylor, Rebecca Vonhoff, Megan O\'Hara Sullivan, James O\'Shea, Carol Taylor, Geoff McDonald, Nancy Sommerfield"}, {"name":"Torres Shire Council", "id":"", "address_physical":"68 Douglas St THURSDAY ISLAND Queensland 4875", "address_postal":"PO Box 171 THURSDAY ISLAND Queensland 4875", "contact_phone":"07 4069 1336", "contact_fax":"07 4069 1845", "contact_url":"https://www.torres.qld.gov.au", "contact_email":"admin@torres.qld.gov.au", "image_assetid":"2098631", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0011/2098631/state_TSC.jpg", "divisions":"", "lga_code":"6950", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Elsie Seriat", "ceo":"Ms Mary Bani", "acting_ceo":"", "councillors":"Gabriel Bani, Thomas Loban, John Abednego, Allan Ketchell"}, {"name":"Torres Strait Island Regional Council", "id":"", "address_physical":"Ground Floor Torres Strait Haus 46 Victoria Parade THURSDAY ISLAND Queensland 4875", "address_postal":"PO Box 7336 CAIRNS CITY Queensland 4870", "contact_phone":"07 4048 6200", "contact_fax":"07 4034 5750", "contact_url":"https://www.tsirc.qld.gov.au", "contact_email":"ceo@tsirc.qld.gov.au", "image_assetid":"2098632", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0003/2098632/state_TSIRC.jpg", "divisions":"Division 1, Division 10, Division 11, Division 12, Division 13, Division 14, Division 15, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"6960", "geo_division_assetid":"2098647", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0009/2098647/TorresStraitIslands_Wards_Divisions.json", "mayor":"Phillemon Mosby", "ceo":"James William", "acting_ceo":"", "councillors":"Torenzo Elisala, Laurie Nona, John Levi, Aven S. Noah, Francis Pearson, Conwell Tabuai, Hilda Mosby, Jimmy Joe Gela, Kabay Tamu, Dimas Toby, Getano Lui, Rocky Stephen, Keith Fell, Lama Trinkoon, Seriako Dorante"}, {"name":"Townsville City Council", "id":"", "address_physical":"103 Walker Street TOWNSVILLE QLD 4810", "address_postal":"PO Box 1268 TOWNSVILLE QLD 4810", "contact_phone":"0456 448 828", "contact_fax":"07 4727 9050", "contact_url":"https://www.townsville.qld.gov.au", "contact_email":"mayor.oftownsville@townsville.qld.gov.au", "image_assetid":"2098629", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098629/state_TCC.jpg", "divisions":"Division 1, Division 10, Division 2, Division 3, Division 4, Division 5, Division 6, Division 7, Division 8, Division 9", "lga_code":"7010", "geo_division_assetid":"2098646", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0008/2098646/Townsville_Wards_Divisions.json", "mayor":"Nick Dametto", "ceo":"Joe McCabe", "acting_ceo":"", "councillors":"Suzy Batkovic, Liam Mooney, Margie Ryder, Ann-Maree Greaney, Mark Molachino, Russ Cook, Kurt Rehbein, Maurie Soars, Fran O\'Callaghan, Sue Blom"}, {"name":"Weipa Town", "id":"", "address_physical":"", "address_postal":"6 Hibberd Drive, Rocky Point, Weipa QLD 4874", "contact_phone":"(07) 4030 9400", "contact_fax":"", "contact_url":"https://www.weipatownauthority.com.au/", "contact_email":"admin@weipatownauthority.com.au", "image_assetid":"", "image_url":"", "divisions":"", "lga_code":"7300", "geo_division_assetid":"", "geo_division_url":"", "mayor":"", "ceo":"", "acting_ceo":"", "councillors":""}, {"name":"Western Downs Regional Council", "id":"", "address_physical":"30 Marble Street DALBY Queensland 4405", "address_postal":"PO Box 551 DALBY Queensland 4405", "contact_phone":"1300 268 624", "contact_fax":"1300 329 937", "contact_url":"https://www.wdrc.qld.gov.au", "contact_email":"info@wdrc.qld.gov.au", "image_assetid":"2098634", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0005/2098634/state_WDRC.jpg", "divisions":"", "lga_code":"7310", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Andrew Smith", "ceo":"Joshua Hannan", "acting_ceo":"", "councillors":"Kylie Bourne, Megan James, George Moore, Peter Saxelby, Kaye Maguire, Andrew Smith, Carolyn Tillman, Ian Rasmussen"}, {"name":"Whitsunday Regional Council", "id":"", "address_physical":"83-85 Main Street PROSERPINE Queensland 4800", "address_postal":"PO Box 104 PROSERPINE Queensland 4800", "contact_phone":"07 4945 0200", "contact_fax":"07 4945 0222", "contact_url":"https://www.whitsundayrc.qld.gov.au", "contact_email":"info@whitsundayrc.qld.gov.au", "image_assetid":"2098635", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0006/2098635/state_WRC.jpg", "divisions":"Division 1, Division 2, Division 3, Division 4, Division 5, Division 6", "lga_code":"7340", "geo_division_assetid":"2098645", "geo_division_url":"https://www.dlgwv.qld.gov.au/__data/assets/file/0007/2098645/Whitsunday_Wards_Divisions.json", "mayor":"Ry Collins", "ceo":"Warren Bunker", "acting_ceo":"", "councillors":"Al Grundy, Mike Brunker, Gary Simpson, Jan Clifford, John Collins, Michelle Wright"}, {"name":"Winton Shire Council", "id":"", "address_physical":"PO Box 288 WINTON Queensland 4735", "address_postal":"75 Vindex Street WINTON Queensland 4735", "contact_phone":"07 4657 2666", "contact_fax":"07 4657 1342", "contact_url":"https://www.winton.qld.gov.au", "contact_email":"info@winton.qld.gov.au", "image_assetid":"2098636", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0007/2098636/state_WSC.jpg", "divisions":"", "lga_code":"7400", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Catherine White", "ceo":"", "acting_ceo":"Ian Church", "councillors":"Tina Elliott, Anne Seymour, Catherine White, Shane Mann, Frank Standfast"}, {"name":"Woorabinda Aboriginal Shire Council", "id":"", "address_physical":"112 Munns Drive WOORABINDA Queensland 4713", "address_postal":"112 Munns Drive WOORABINDA Queensland 4713", "contact_phone":"07 4925 9800", "contact_fax":"07 4925 9849", "contact_url":"https://www.woorabinda.qld.gov.au", "contact_email":"ceo@woorabinda.qld.gov.au", "image_assetid":"2098633", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0004/2098633/state_WASC.jpg", "divisions":"", "lga_code":"7550", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Terence Munns", "ceo":"Kevin Bell", "acting_ceo":"", "councillors":"Joshua Weazel, Rhonda Hill, Gerald Doyle, Dellas Walker, Laurence Weazel"}, {"name":"Wujal Wujal Aboriginal Shire Council", "id":"", "address_physical":"Wujal Wujal Community Via Cooktown COOKTOWN Queensland 4895", "address_postal":"Wujal Wujal Community WUJAL WUJAL Queensland 4895", "contact_phone":"07 4083 9101", "contact_fax":"07 4060 8250", "contact_url":"https://www.wujalwujalcouncil.qld.gov.au", "contact_email":"info@wujal.qld.gov.au", "image_assetid":"2098637", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0008/2098637/state_WWASC.jpg", "divisions":"", "lga_code":"7570", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Alister Gibson", "ceo":"Mr Peter O’May", "acting_ceo":"", "councillors":"Robert Bloomfield, Vanessa Tayley, Regan Kulka, Vincent Tayley"}, {"name":"Yarrabah Aboriginal Shire Council", "id":"", "address_physical":"56 Sawmill Rd YARRABAH Queensland 4871", "address_postal":"C\/- Post Office YARRABAH Queensland 4871", "contact_phone":"07 4056 9120", "contact_fax":"07 4056 9016", "contact_url":"https://www.yarrabah.qld.gov.au", "contact_email":"info@yarrabah.qld.gov.au", "image_assetid":"2098638", "image_url":"https://www.dlgwv.qld.gov.au/__data/assets/image/0009/2098638/state_YASC.jpg", "divisions":"", "lga_code":"7600", "geo_division_assetid":"", "geo_division_url":"", "mayor":"Daryl Sexton", "ceo":"Mr Mick Miller", "acting_ceo":"", "councillors":"David Baird, Kenneth Jackson, Lucresia Willett, Brian Underwood"} ]};
+    let matrix_lga_JSON = matrixData.lgas;
+    let matrixLGA = matrix_lga_JSON.find((lgaMatrixItem) => {
+      return lgaMatrixItem.lga_code === $code;
+    })
+    return matrixLGA;
+}
+
+
+/**
+ * Re-renders the UI with data for a new council.
+ * @param {Object} data The data of the new council that has been selected
+ */
+function updateSelectedCouncil(data) {
+    console.log('data', data)
+    renderLGAdata(data)
+    
+    if (features) {
+        features.forEach(function (f) { f.setProperty('isColorful', false) });
+    }
+    
+    var featureid = data.matrix.lga_code;
+    
+    highlightFeatures([{"feature":featureid}]);
+    hideDivisions();
+    currentDivisionFile = null;
+    
+    if(data.matrix.geo_division_url){
+        currentDivisionFile = data.matrix.geo_division_url;
+        loadDivisionFeatures(currentDivisionFile);
+    }
+  //  normalCursor();
+}
+
+/**
+ * applies the loading classes to the LGA content
+ */
+function showLGAloading(){
+    hideErrorMessages();
+    loadingCursor();
+    $('#lga_content').addClass('loading');
+    $('.mapContainer').addClass('loading');
+    $('.lga-selector__wrapper').addClass('loading');
+}
+
+/**
+ * removes the loading classes from the LGA content
+ */
+function removeLGAloading(){
+    normalCursor();
+    $('#lga_content').removeClass('loading');
+    $('.mapContainer').removeClass('loading');
+    $('.lga-selector__wrapper').removeClass('loading');
+} 
+
+/**
+ * renders the handlebar template on the front end
+ * @param $lga_data the data from the api and matrix
+*/
+function renderLGAdata($lga_data){
+    var template = Handlebars.compile(`<div>\r\n    <h2>{{matrix.name}}<\/h2>\r\n    <div class=\"lga__section lga__top-section\">\r\n        <div class=\"lga__top-section__left\">\r\n            <div class=\"lga__top-section__contact\">\r\n                <h3>Contact Details<\/h3>\r\n                <p><strong>Phone:<\/strong> {{matrix.contact_phone}}<\/p>\r\n                {{#if matrix.contact_fax}}\r\n                <p><strong>Fax:<\/strong> {{matrix.contact_fax}}<\/p>\r\n                {{\/if}}\r\n                <p><strong>Website:<\/strong> <a href=\"{{matrix.contact_url}}\" title=\"{{matrix.name}} Website\" >{{matrix.contact_url}}<\/a><\/p>\r\n                {{#if matrix.contact_email}}\r\n                <p><strong>Email:<\/strong> <a href=\"mailto:{{matrix.contact_email}}\" title=\"{{matrix.name}} email\" >{{matrix.contact_email}}<\/a><\/p>\r\n                {{\/if}}\r\n                \r\n            <\/div>\r\n            \r\n            <h3>Physical Address<\/h3>\r\n            <p>{{{matrix.address_physical}}}<\/p>\r\n            <h3>Postal Address<\/h3>\r\n            <p>{{{matrix.address_postal}}}<\/p>\r\n        <\/div>\r\n        {{#if matrix.image_url}}\r\n        <div class=\"lga__top-section__right\">\r\n            <img src=\"{{matrix.image_url}}\" alt=\"Map of Queensland with {{matrix.name }} highlighted\">\r\n        <\/div>\r\n        {{\/if}}\r\n    <\/div>\r\n    <div class=\"lga__section lga__middle-section\">\r\n        {{#if matrix.mayor}}\r\n            <h3>Mayor:<\/h3>\r\n            <p>{{matrix.mayor}}<\/p>\r\n        {{\/if}}       \r\n        \r\n        {{#if matrix.ceo}}\r\n            <h3>CEO:<\/h3> \r\n            <p>{{matrix.ceo}}<\/p>\r\n        {{\/if}}       \r\n        \r\n        {{#if matrix.acting_ceo}}\r\n            <h3>Acting CEO:<\/h3> \r\n            <p>{{matrix.acting_ceo}}<\/p>\r\n        {{\/if}}       \r\n       \r\n    <\/div>\r\n    <div class=\"lga__section lga__bottom-section\">\r\n        \r\n    <\/div>\r\n    \r\n<\/div>\r\n`)($lga_data);
+    $('#lga_content').html(template);
+}
+
+/**
+ * Loads the data for a council if its feature appears at a given point
+ * @param {google.maps.LatLng} position The LatLng object from Google Maps that describes the point
+ */
+function selectFeatureIfExists(position, id) {
+    if(position){
+         console.log('selectFeatureIfExists - position:', position.lat(), position.lng());
+    }
+    if(id){
+        console.log('selectFeatureIfExists - id:',id)
+    }
+   
+    const featureId = id ? id : getFeatureIdAtPosition(position)
+    if (featureId) {
+        loadSelectedCouncilByFeatureId(featureId)
+    }
+    return !!featureId
+}
+
+/**
+ * Function called by google maps when its script finishes loading
+ */
+function initGoogleMapsCallback() {
+    renderMapWithFeatures();
+    initSearchBox();
+}
+
+/**
+ * Shows the LGA content after the initial Page load, removes loading icon
+ */
+function showLGAContent(){
+    document.querySelector('.mapContainer').classList.remove('hide-lga-content');
+    document.querySelector('.lds-ring').classList.add('hidden');
+    document.querySelector('.lga-selector__section').classList.remove('hide-lga-content');
+}
+
+/**
+ * Renders the Google Maps Autocomplete box and registers its search event.
+ */
+function initSearchBox() {
+    const input = document.querySelector('#addressField');
+    const searchBox = new google.maps.places.Autocomplete(input);
+    searchBox.setComponentRestrictions({
+        country: 'AU'
+    });
+
+    searchBox.addListener('place_changed', function() {
+        reloadSelectBox();
+        const latLong = searchBox.getPlace().geometry.location;
+        
+        if (!selectFeatureIfExists(latLong)) {
+            $('.notFoundMessage').show()
+        }
+    });
+}
+
+function reloadSelectBox() {
+    $("#councilSelectDropdown").val(null).trigger('change');
+}
+
+/**
+ * Check the properties on a feature to see what colour it should be
+ * @param {google.maps.Data.Feature} feature The feature being checked
+ */
+function getFeatureColour(feature) {
+    if (feature.getProperty('isDivision')) {
+        return 'black';
+    }
+    if (feature.getProperty('isColorful') || feature.getProperty('isHover')) {
+        return 'green';
+    }
+
+    return 'grey';
+}
+
+/**
+ * Check the properties on a feature to see what opacity it should be
+ * @param {google.maps.Data.Feature} feature The feature being checked
+ */
+function getFeatureOpacity(feature) {
+    if (feature.getProperty('isDivision')) {
+        return 0;
+    }
+
+    if (feature.getProperty('isHover') && !feature.getProperty('isColorful')) {
+        return 0.15;
+    }
+
+    return 0.25;
+}
+
+/**
+ * Applies necessary styles to Google Maps
+ */
+function setMapStyle() {
+    map.data.setStyle(function(feature) {
+        const color = getFeatureColour(feature);
+        const opacity = getFeatureOpacity(feature)
+        const hidden = feature.getProperty('hidden');
+        return ({
+            fillColor: color,
+            strokeColor: color,
+            fillOpacity: opacity,
+            strokeWeight: 1,
+            visible: !hidden
+        })
+    })
+}
+
+
+/**
+ * Checks if there is a feature at the provided point
+ * @param {google.maps.LatLng} position The LatLng object from Google Maps that describes the point
+ * @returns {string} ID of the feature if it exists, else null
+ */
+function getFeatureIdAtPosition(position) {
+    const feature = features.find(function(feature) {
+        //console.log(feature.getId())
+        return isPointInFeature(position, feature);
+    })
+    console.log('getFeatureIdAtPosition', feature)
+    if (feature) {
+        return feature.getId();
+    }else{
+        
+    }
+}
+
+/**
+ * Checks if a provided point is inside a given feature
+ * @param {google.maps.LatLng} latLng The LatLng object from Google Maps that describes the point
+ * @param {Object} feature The feature being checked
+ * @returns {boolean}
+ */
+function isPointInFeature(latLng, feature) {
+    
+    return feature.getGeometry().getArray().some(function(item) {
+        let poly;
+        
+        
+        //if the item is an array of points ie. multipolygon, else its a polygon
+        if(item.getAt(0).getArray){
+            poly = new google.maps.Polygon({
+                path: item.getAt(0).getArray()
+            })
+        }else{
+            poly = new google.maps.Polygon({
+                path: item.getArray()
+            })
+        }
+        
+        return google.maps.geometry.poly.containsLocation(latLng, poly);
+    });
+}
+
+/**
+ * Highlights the provided features on Google Maps
+ * @param {Objects} featureRecords Records containing the ID of the features being shaded
+ */
+function highlightFeatures(featureRecords) {
+    const result = featureRecords.reduce(function (bounds, featureRecord) {
+        const feature = map.data.getFeatureById(featureRecord.feature)
+        if (feature) {
+            feature.setProperty('isColorful', true)
+            feature.getGeometry().getArray().forEach(function(polygon) {
+                polygon.getArray().forEach(function (x) {
+                    //if x is an array of points else it will be a point
+                    if(x.getArray){
+                        x.getArray().forEach(function (point) {
+                            bounds.extend(point);
+                        })
+                    }else{
+                        bounds.extend(x);
+                    }
+                });
+            });
+            return bounds;
+        }
+    }, new google.maps.LatLngBounds());
+    map.fitBounds(result);
+    //set the zoom specifically for brisbane city council
+    if(featureRecords[0].feature == "1000"){
+       // featureRecord.feature
+    //   map.setZoom(10)
+      
+    }
+}
+
+/**
+ * Shows the default error message
+ */
+function showErrorMessage() {
+    $('.errorMessage').show();
+    normalCursor()
+}
+
+/**
+ * Hides the error messages above the council results
+ */
+function hideErrorMessages() {
+    $('.errorMessage').hide();
+    $('.notFoundMessage').hide()
+}
+
+/**
+ * Set the cursor on the page and map to be 'wait'
+ */
+function loadingCursor() {
+    document.body.style.cursor='wait';
+    if (map) {
+        map.setOptions({ draggableCursor: 'wait', cursor: 'wait' });
+    }
+}
+
+/**
+ * Set the cursor on the page and map to their defaults
+ */
+function normalCursor() {
+    document.body.style.cursor='default';
+    if (map) {
+        map.setOptions({ draggableCursor: null, cursor: null });
+    }
+}
+
+
+/**
+ * Renders the Google Map and its features, focussing on QLD.
+ * 
+ * Also registers any required events (click, etc.)
+ */
+function renderMapWithFeatures() {
+    map = new google.maps.Map(document.querySelector('#google-map'), {
+        center: {
+            lat: -20.2771038,
+            lng: 146.3294485
+        },
+        //zoom: 15.5
+        zoom: 5.5
+    });
+    
+    map.data.loadGeoJson('https://www.dlgwv.qld.gov.au/__data/assets/file/0006/2098698/QLD_LGAs_2021.json', {}, function(generatedFeatures) {
+        features = generatedFeatures;
+        //select brisbane as the first LGA to show
+        loadSelectedCouncilByFeatureId('1000');
+    });
+
+    map.data.addListener('mouseover', function(event) {
+        event.feature.setProperty('isHover', true);
+    });
+
+    map.data.addListener('mouseout', function(event) {
+        event.feature.setProperty('isHover', false);
+    });
+
+    map.data.addListener('click', function(event) {
+        //console.log('click', event.feature.getId())
+        const selected = selectFeatureIfExists(null, event.feature.getId());
+        if (selected) {
+            document.getElementById('addressField').value = ''
+            reloadSelectBox()
+        }
+    });
+
+    setMapStyle();
+}
+
+/**
+ * Load the division features either from a file on the server, or from memory
+ * @param {string} fileName Name of the feature file being checked
+ */
+function loadDivisionFeatures(fileName) {
+    if (!divisionFeatureMap.hasOwnProperty(fileName)) {
+        map.data.loadGeoJson(fileName, {}, function(generatedFeatures) {
+            generatedFeatures.forEach(function(feature) {
+                feature.setProperty('isDivision', true);
+                feature.setProperty('hidden', true);
+            })
+            divisionFeatureMap[fileName] = generatedFeatures;
+            showDivisionFeaturesIfAble(fileName);
+        });
+    } else {
+        showDivisionFeaturesIfAble(fileName);
+    }
+}
+
+/**
+ * Render the features on the map, if 'Show Divisional / Ward Boundaries if checked
+ * @param {string} fileName Name of file the features belong to
+ */
+function showDivisionFeaturesIfAble(fileName) {
+    if ($('#showDivisions').prop('checked')) {
+        divisionFeatureMap[fileName].forEach(function(feature) {
+            feature.setProperty('hidden', false);
+        });
+    }
+}
+
+/**
+ * Hide divisions on the map
+ */
+function hideDivisions() {
+    Object.keys(divisionFeatureMap).forEach(function(key) {
+        divisionFeatureMap[key].forEach(function(feature) {
+            feature.setProperty('hidden', true);
+        });
+    });
+}
+
+
+function initLGAdirectory(){
+    loadingCursor();
+    initSelectBox();
+    
+    $('#showDivisions').change(function(event) {
+        if ($(this).prop("checked")) {
+            showDivisionFeaturesIfAble(currentDivisionFile);
+        } else {
+            hideDivisions();
+        }
+    });
+}
+
+
+$(document).ready(function() {
+    initLGAdirectory();
+    
+});
+</script>
+
+    
+    
+<!-- 3. Queensland Government //-->
+
+<!-- Descriptive //-->
+<meta name="robots" content="all" />
+<meta name="dcterms.title" content="Search the local government directory" />
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+<meta name="dcterms.subject" content="" />
+
+<!-- Dates //-->
+<meta name="dcterms.created" content="2025-10-20" />
+<meta name="dcterms.issued" content="2025-10-20" />
+<meta name="dcterms.modified" content="2026-10-16" />
+<meta name="reviewed" content="2026-10-16" />
+<meta name="org.last.updated.date" content="2026-10-16 15:21:55" />
+<meta name="org.last.reviewed.date" content="2026-10-16 15:21:55" />
+
+<!-- Descriptive - Standard //-->
+<meta name="AGLSTERMS.function" content="" />
+<meta name="AGLSTERMS.category" content="document" />
+<meta name="AGLSTERMS.documentType" content="guidelines" />
+<meta name="AGLSTERMS.serviceType" content="" />
+<meta name="AGLSTERMS.aggregationLevel" content="item" />
+<meta name="AGLSTERMS.jurisdiction" content="Queensland" />
+<meta name="dcterms.audience" content="Queensland" />
+<meta name="dcterms.creator" content="jurisdiction=Queensland; sector=government; corporateName=" />
+<meta name="dcterms.creator.corporateName" content="" />
+<meta name="dcterms.publisher" content="jurisdiction=Queensland; sector=government; corporateName=" />
+<meta name="dcterms.format" content="text/html" />
+<meta name="dcterms.rights" content="" />
+<meta name="dcterms.identifier" content="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/search-the-local-government-directory" />
+
+<!-- 4. Content Administration //-->
+
+<!-- Ownership //-->
+<meta name="func.Content_Owner" content="LG-GnC" />
+
+<!-- 5. Social Media //-->
+
+<!-- Open Graph //-->
+<meta property="og:title" content="Search the local government directory" />
+<meta property="og:description" content="" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:site_name" content="Local Government, Water and Volunteers" />
+<meta property="og:url" content="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/search-the-local-government-directory" />
+
+    
+    <!-- Google Tag Manager -->
+    
+        
+        
+    
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-TCQL3Q');</script>
+        <!-- End Google Tag Manager -->
+        
+    
+    
+
+<!--
+  Running Squiz Matrix
+  Developed by Squiz - http://www.squiz.net
+  Squiz, Squiz Matrix, MySource, MySource Matrix and Squiz.net are registered Trademarks of Squiz Pty Ltd
+  Page generated: 25 November 2026 14:19:05
+-->
+
+
+</head>
+
+
+<body class="" id="body">
+    <!-- noindex -->
+            <!-- endnoindex -->
+    <div class="header-container header-default-shade">
+        <!-- noindex -->
+        
+    
+<header class="default">
+    <nav class="skip-links" aria-label="skip links navigation">
+        <a class="skip-link" href="#content">Skip to main content</a>
+        <a class="skip-link" href="#main-nav">Skip to main navigation</a>
+    </nav>
+    <div class="pre-header">
+        <div class="container">
+            <div class="header-primary">
+                
+                <div class="pre-header-logo">    <a href="https://www.qld.gov.au">        <span class="visually-hidden">Queensland Government</span>        <svg><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgov-logo.svg#qgovLogoInline" /></svg>    </a></div>
+            </div>
+            
+            
+            
+                
+<ul class="utility-links"><li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/contact" class="button">
+        
+        <span class="utility-icon fa-light fa-phone"></span>
+        
+        <span class="utility-link">Contact information</span>
+    </a>
+</li></ul>
+
+            
+
+            <div class="mobile-buttons">
+                
+                <button class="search-icon" title="Toggle search">
+                    <span class="fa-light fa-magnifying-glass"></span>
+                    <!--<svg><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/svg-icons.svg#mobileSearchIcon" /></svg>-->
+                </button>
+                
+                <button class="menu-open" title="Open navigation menu">
+                    <span class="fa-light fa-bars"></span>
+                    <!--<svg><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/svg-icons.svg#mobileMenuOpenIcon" /></svg>-->
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container header">
+        <div class="header-department">
+            <a href="https://www.qld.gov.au" class="logo">    <span class="visually-hidden">Queensland Government</span>    <svg><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgov-logo-stacked.svg#qgovLogoStacked" /></svg></a><a href="https://www.dlgwv.qld.gov.au" class="department-name"><small>Department of</small>Local Government, Water and Volunteers</a>
+        </div>
+        
+        <div class="header-utilities">
+            <form class="site-search" role="search" method="get" action="https://www.dlgwv.qld.gov.au/search-results" aria-label="Search website">
+                
+                <label for="header-search" class="visually-hidden">Search this site</label>
+                <input type="search" value="" name="query" id="header-search" class="site-search-input fb" title="Search this site" placeholder="Search this site" autocomplete="off">
+                
+                    <div class="autosuggest-container">
+				        <p class="h4">Suggested searches for <strong></strong></p>
+				        <ul class="link-list" role="list">
+				        </ul>
+				    </div>
+                
+                <button name="global-search" aria-label="Search button" type="submit">
+                    <svg><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/svg-icons.svg#mobileSearchIcon" /></svg>
+                Search</button>
+            </form>
+        </div>
+        
+    </div>
+</header>        <nav class="primary-nav-container" role="navigation" aria-label="primary navigation" aria-labelledby="mainmenulabel" id="main-nav">
+    <div class="mobile-header">
+        <span id="mainmenulabel">Menu</span>
+        <button aria-label="menu-close" class="menu-close" title="Close navigation menu">
+            <!--<svg><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Close"></use></svg>-->
+            <span class="fa-light fa-xmark"></span>
+        </button>
+    </div>
+    
+        
+            <ul class="container primary-nav" role="list">
+    <li class="home">
+        <a class="home" href="https://www.dlgwv.qld.gov.au">
+            <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Home"></use></svg>
+            <span class="home-link">Home</span>
+        </a>
+    </li>
+    <li  class="active"><button type="button" class="submenu-toggle">Local Government <span class="visually-hidden">Open submenu</span><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h2"><a href="https://www.dlgwv.qld.gov.au/local-government" tabindex="-1">Local Government <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>By empowering councils to deliver on their local priorities, the Queensland Government is enabling better local outcomes.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+<button type="button" class="submenu-toggle" tabindex="-1">For councils <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/local-government/for-councils" tabindex="-1">For councils <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/governance" tabindex="-1">Governance <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/finance" tabindex="-1">Finance <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/laws" tabindex="-1">Laws <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/grants" tabindex="-1">Grants and subsidies <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/resources" tabindex="-1">Resources <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/training" tabindex="-1">Training and resources <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">For councillors <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/local-government/for-councillors" tabindex="-1">For councillors  <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councillors/councillor-information" tabindex="-1">Councillor information <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councils/training" tabindex="-1">Training and resources <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/so-you-want-to-be-a-councillor" tabindex="-1">Becoming a councillor <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li><li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-councillors/other-information-sources" tabindex="-1">Other information sources <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li class="active">
+<button type="button" class="submenu-toggle" tabindex="-1">For the community <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community" tabindex="-1">For the community <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/so-you-want-to-be-a-councillor" tabindex="-1">So you want to be a councillor? <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/community-guide-to-local-government-in-queensland" tabindex="-1">Community guide to local government in Queensland <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li class="active">
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory" tabindex="-1">Local government directory <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/bundaberg-action-plan" tabindex="-1">Bundaberg Action Plan <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<a href="https://www.dlgwv.qld.gov.au/local-government/taskforce" tabindex="-1">Taskforce <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/local-government/lg-regulations-sunset-review" tabindex="-1">Local government regulations sunset review <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/local-government/depreciation-taskforce" tabindex="-1">Depreciation taskforce <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li>
+    </ul>
+</div></li><li ><button type="button" class="submenu-toggle">Water <span class="visually-hidden">Open submenu</span><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h2"><a href="https://www.dlgwv.qld.gov.au/water" tabindex="-1">Water <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>Information about the management and use of Queensland's water.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+<a href="https://www.dlgwv.qld.gov.au/water/how-it-works" tabindex="-1">How Queensland’s water system works <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Our role as a regulator <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/water/regulatory-role" tabindex="-1">Our role as a regulator <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>Our role is to ensure that water is managed fairly and responsibly, to make best use of our water resources by delivering sustainable, safe, secure and affordable water to all Queenslanders.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/water/regulatory-role/what" tabindex="-1">What do we regulate? <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/regulatory-role/strategy" tabindex="-1">Regulatory strategy <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/regulatory-role/insights" tabindex="-1">Regulatory insights <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/regulatory-role/compliance" tabindex="-1">Compliance approach and principles <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/regulatory-role/plans-reports" tabindex="-1">Plans and reports <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/regulatory-role/report-suspicious-activities" tabindex="-1">Report suspicious activities <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Queensland water security plan <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/water/queensland-water-security-plan" tabindex="-1">Queensland water security plan <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/water/queensland-water-security-plan/building-new-water-infrastructure" tabindex="-1">Building new water infrastructure <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/queensland-water-security-plan/boosting-existing-capacity" tabindex="-1">Boosting existing capacity <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/queensland-water-security-plan/unlocking-water-for-regional-prosperity" tabindex="-1">Unlocking water for regional prosperity <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/queensland-water-security-plan/securing-long-term-certainty" tabindex="-1">Securing long term certainty <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<a href="https://www.dlgwv.qld.gov.au/water/managing-climate-change-risks" tabindex="-1">Managing climate change risks to water <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li><a href="https://www.business.qld.gov.au/industries/mining-energy-water/water/public-notices" tabindex="-1">Public notices <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li><a href="https://www.business.qld.gov.au/industries/mining-energy-water/water/maps-data" tabindex="-1">Maps and data <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Consultations and initiatives <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives" tabindex="-1">Consultations and initiatives <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>View the water-related initiatives and public consultations currently being undertaken by the department.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.business.qld.gov.au/industries/mining-energy-water/water/catchments-planning/planning/monitoring-review" tabindex="-1">Water plan reviews and consultations <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li><li>
+    <a href="https://www.business.qld.gov.au/industries/mining-energy-water/water/industry-infrastructure/infrastructure/major-projects" tabindex="-1">Major infrastructure projects <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li><li>
+    <a href="https://www.business.qld.gov.au/industries/mining-energy-water/water/catchments-planning/water-plan-areas/central-queensland" tabindex="-1">Central Queensland water planning <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li><li>
+    <a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives/concealed-leaks" tabindex="-1">South East Queensland Bulk Water Concealed Leak Remission Scheme <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives/tamborine-mountain-springbrook-groundwater" tabindex="-1">Tamborine Mountain and Springbrook groundwater <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives/urban-water-risks" tabindex="-1">Urban water risks <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives/bradfield-regional-assessment-development-panel" tabindex="-1">Bradfield Regional Assessment and Development panel <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives/lower-burdekin-groundwater-strategy" tabindex="-1">Rising groundwater in the Lower Burdekin <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/consultations-initiatives/drought-resilience-southern-downs" tabindex="-1">Drought resilience for the Southern Downs region <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Unlocking water project <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project" tabindex="-1">Unlocking water project <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>We are reviewing each of Queensland’s 23 water plans to identify improved strategies for ‘unlocking’ Queensland’s water resources.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/barron" tabindex="-1">Barron <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/border-rivers-moonie" tabindex="-1">Border Rivers and Moonie <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/burdekin-basin" tabindex="-1">Burdekin Basin <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/cape-york" tabindex="-1">Cape York <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/condamine-balonne" tabindex="-1">Condamine and Balonne <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/gulf" tabindex="-1">Gulf <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/mary-basin" tabindex="-1">Mary Basin <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/mitchell" tabindex="-1">Mitchell <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/pioneer-valley" tabindex="-1">Pioneer Valley <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/water/unlocking-water-project/wet-tropics" tabindex="-1">Wet Tropics <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li><a href="https://www.qld.gov.au/environment/water/residence/use" tabindex="-1">Using water wisely <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li><a href="https://www.business.qld.gov.au/industries/mining-energy-water/water/authorisations" tabindex="-1">Water licensing, authorisations and applications <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li>
+    </ul>
+</div></li><li ><button type="button" class="submenu-toggle">Volunteers <span class="visually-hidden">Open submenu</span><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h2"><a href="https://www.dlgwv.qld.gov.au/volunteers" tabindex="-1">Volunteers <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+<a href="https://www.dlgwv.qld.gov.au/volunteers/overview" tabindex="-1">Overview <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/volunteers/build-capability" tabindex="-1">Build capability <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/volunteers/remove-barriers" tabindex="-1">Remove barriers <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/volunteers/value-volunteers" tabindex="-1">Value volunteers <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li>
+    </ul>
+</div></li><li ><button type="button" class="submenu-toggle">About us <span class="visually-hidden">Open submenu</span><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h2"><a href="https://www.dlgwv.qld.gov.au/about-us" tabindex="-1">About us <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>Read about the department's responsibilities, key activities and governance.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/minister" tabindex="-1">Our Minister <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/executive-leadership" tabindex="-1">Our executive leadership <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/strategic-direction" tabindex="-1">Our strategic direction <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/annual-report" tabindex="-1">Annual report <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/stakeholder-engagement-framework" tabindex="-1">Stakeholder engagement framework <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/what-we-do" tabindex="-1">What we do <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/work-with-us" tabindex="-1">Work with us <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Corporate documents <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/about-us/corporate-documents" tabindex="-1">Corporate documents <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>View publications related to departmental activities.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/corporate-documents/impact-analysis-statements" tabindex="-1">Impact analysis statements <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/australias-disability-strategy-2021-2031" tabindex="-1">Australia's Disability Strategy 2021-2031 <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/news-media" tabindex="-1">News and media centre <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/boards" tabindex="-1">Our boards <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/our-policies" tabindex="-1">Our policies <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Contact <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/about-us/contact" tabindex="-1">Contact <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>How you can visit our business centres or contact us by phone, email or post.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/contact/contact-us" tabindex="-1">Contact us <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/contact/feedback-compliments-complaints" tabindex="-1">Feedback, compliments and complaints <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/social-media" tabindex="-1">Social media <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/compliments-and-complaints" tabindex="-1">Compliments and complaints <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li><li>
+<button type="button" class="submenu-toggle" tabindex="-1">Right to information and privacy <span class="visually-hidden">Open submenu</span></svg><svg aria-hidden="true" class="chevron-down"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Chevron-Down"></use></svg></button>
+<div class="sub-navigation-panel">
+    <div class="sub-nav-header">
+        <span class="h3"><a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy" tabindex="-1">Right to information and privacy <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></span>
+        
+        <p>Find out how to access information about the department.</p>
+        
+    </div>
+    <ul class="primary-sub-nav">
+        <li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy/how-to-access-information" tabindex="-1">How to access information <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy/publication-scheme" tabindex="-1">Publication scheme <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy/disclosure-logs" tabindex="-1">Disclosure logs <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+<li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy/privacy" tabindex="-1">Privacy <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a>
+</li>
+
+    </ul>
+</div></li><li>
+<a href="https://www.dlgwv.qld.gov.au/about-us/disaster-support-assistance" tabindex="-1">Disaster support and assistance <svg aria-hidden="true"><use href="https://www.dlgwv.qld.gov.au/_core/images/svg/qgds-icons.svg#icon-Direction-Right"></use></svg></a></li>
+    </ul>
+</div></li><li >
+<a href="https://www.dlgwv.qld.gov.au/about-us/contact">Contact us</a></li><li >
+<a href="https://www.dlgwv.qld.gov.au/about-us/news-media">Media</a></li>
+</ul>
+
+<ul class="utility-links"><li>
+    <a href="https://www.dlgwv.qld.gov.au/about-us/contact" class="button">
+        
+        <span class="utility-icon fa-light fa-phone"></span>
+        
+        <span class="utility-link">Contact information</span>
+    </a>
+</li></ul>
+
+            
+        
+    
+</nav>
+<div class="nav-bg"></div>        <!-- endnoindex -->        
+        <script>console.log('showHeadingInContent', true, 'bannerObj',{"ImageBannerType":"","ImageBannerImage":"","ImageBannerRightVideo":"","ImageBannerImagePos":"centre","ImageBannerImageType":"right-aligned","ImageBannerBackground":"","ImageBannerVideo":"","ImageBannerBackgroundPos":"centre","ImageBannerBackgroundType":"image","ImageBannerBackgroundColour":"dark","ImageBannerFeatureHeading":false,"headingInContent":true,"excludeThisAssetType":false,"contentPage":true,"bannerContent":false,"subHeading":false,"bannerButtons":false,"bannerCards":false,"isHomepage":false});</script>
+
+<div class="page-banner  dark no-heading" role="banner" aria-label="page banner" data-type="no-heading">
+    
+    <div class="container">
+        <div class="banner-content">
+            
+                
+                <!-- noindex -->
+<nav class="breadcrumbs" role="navigation" aria-label="breadcrumbs navigation">
+    <ul role="list">
+        <li><a href="https://www.dlgwv.qld.gov.au">Home</a></li><li><a href="https://www.dlgwv.qld.gov.au/local-government">Local Government</a></li><li><a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community">For the community</a></li><li><a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory">Local government directory</a></li><li>Search the local government directory</li>
+    </ul>
+</nav>
+<!-- endnoindex -->
+            
+            
+            
+            
+            
+            
+            
+        </div>
+        
+        
+    </div>
+</div>
+    </div>
+    <div class="content content-page local_government default">
+            <div class="container">
+                            
+                <!-- noindex -->
+<nav class="section-nav" aria-label="side navigation">
+    <h2><a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory">Local government directory</a></h2>
+    <ul class="secondary-nav">
+        <!-- Yes -->
+<li class="active"> 
+    <a href="https://www.dlgwv.qld.gov.au/local-government/for-the-community/local-government-directory/search-the-local-government-directory">Search the local government directory</a>
+    
+        
+            
+        
+        
+    
+</li>
+    </ul>
+</nav>
+<!-- endnoindex -->
+
+                
+            <main class="main-content" id="content" role="main" aria-label="main content">
+                
+                                    <h1>
+                        <span>
+                            Search the local government directory
+                        </span>
+                    </h1>
+                                
+                
+<style>
+    .aside-general {
+        font-size: 0.8rem;
+    }
+    .select2-container {
+        width: 100% !important;
+    }
+    
+    .aside-general p {
+        padding: 0.75em 1.25em 0;   
+    }
+    .loading{
+        opacity: .2;
+        pointer-events: none;
+    }
+    #lga_content{
+        transition: opacity .2s;
+        margin-top: 4.5rem;
+    }
+    
+    .mapContainer{
+         transition: opacity .2s;
+         margin-top: 4.5rem;
+    }
+    .lga__middle-section {
+        margin-top: 4.5rem;
+    }
+    
+    .hide-lga-content{
+        opacity:0;
+        height: 0;
+    }
+    #addressField {
+        background-color: #fff;
+        border: 1px solid #aaa;
+        border-radius: 4px;
+        width: 100%;
+        height: 28px;
+        padding-left: 8px;
+    }
+    
+    .lga__top-section{
+        display:flex;
+        flex-direction:column;
+    }
+    .lga__top-section__left{
+       /* flex-shrink:0;*/
+        
+    }
+    
+    .lga__top-section__right{
+        
+    }
+    
+    .lga__top-section__contact p:not(:last-child){
+        margin:0;
+    }
+    
+    .lga-selector__wrapper{
+        display:flex;
+        flex-direction:column;
+        border-bottom: solid 1px #CCC;
+        padding-bottom: 40px;
+    }
+    .selectContainer{
+        margin: 10px 0 10px;
+    }
+    .lga-selector{
+        display:flex;
+        align-items:center;
+    }
+    .lga-selector > span{
+        width: 140px;
+        
+    }
+
+    .lga-selector__wrapper .select2-container--default .select2-selection--single .select2-selection__placeholder{
+        color: #777;
+    }
+    
+    
+    #google-map {
+        height: 100vh;
+        width: 100%;
+        /*vertical-align: top;
+        display: table-cell;*/
+    }
+    
+    .mapContainer {
+        width: 100%;
+        /*display: inline-block;
+        vertical-align: top;*/
+    }
+    
+    /* from https://loading.io/css/ */
+    .lds-ring {
+          /*display: inline-block;*/
+          position: relative;
+          width: 80px;
+          height: 80px;
+          margin: 30px auto;
+        }
+        .lds-ring div {
+          box-sizing: border-box;
+          display: block;
+          position: absolute;
+          width: 64px;
+          height: 64px;
+          margin: 8px;
+          border: 8px solid #fff;
+          border-radius: 50%;
+          animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+          border-color: #aaa transparent transparent transparent;
+        }
+        .lds-ring div:nth-child(1) {
+          animation-delay: -0.45s;
+        }
+        .lds-ring div:nth-child(2) {
+          animation-delay: -0.3s;
+        }
+        .lds-ring div:nth-child(3) {
+          animation-delay: -0.15s;
+        }
+        @keyframes lds-ring {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+
+    
+    
+    .errorMessage, .notFoundMessage {
+        color: red;
+        text-align: center;
+        margin-top:10px;
+    }
+    
+    
+    
+    
+    
+    @media only screen and (min-width: 750px) {
+        .lga__top-section{
+            flex-direction:row;
+            justify-content: space-between;
+        }
+        
+        .lga__top-section__right{
+           /*width:330px;
+            flex-shrink:0;*/
+            margin-left: 20px;
+            min-width: 250px;
+        }
+        .mapContainer {
+           
+           /* width: 64%;*/
+        }
+         #google-map {
+            height:700px;   
+         }
+         
+    }
+    
+    @media only screen and (min-width: 1000px) {
+        
+        
+    }
+    
+</style>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+.alert.warning::after {
+    content: '';
+}
+</style><!--<div class="alert warning">
+    <p>The Queensland Local Government Directory is currently undergoing maintenance and will be available again in early December.</p>
+</div>--><p>The Queensland Local Government Directory provides contact details and locality maps for Queensland's 77 local governments.</p><p>Search the Queensland Local Government Directory<br />By Searching the Queensland Local Government Directory you can access:</p><ul><li>contact details for all councils in Queensland</li><li>locality and location maps of Local Government Areas (LGAs)</li><li>details of council officers - mayors, CEOS and councillors</li><li>links to council websites to find further comprehensive information including council services, employment opportunities and details of events</li></ul><div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+
+<div class="lga-selector__section hide-lga-content">
+    <h3>Find a Local Government Authority</h3>
+    <div class="lga-selector__wrapper">
+        <div class="lga-selector selectContainer">
+            <span>Select LGA:</span>
+            <select id="councilSelectDropdown">
+    <option></option>
+    <option value="250">Aurukun Shire Council</option><option value="300">Balonne Shire Council</option><option value="370">Banana Shire Council</option><option value="410">Barcaldine Regional Council</option><option value="450">Barcoo Shire Council</option><option value="760">Blackall-Tambo Regional Council</option><option value="900">Boulia Shire Council</option><option value="1000">Brisbane City Council</option><option value="1750">Bulloo Shire Council</option><option value="1820">Bundaberg Regional Council</option><option value="1900">Burdekin Shire Council</option><option value="1950">Burke Shire Council</option><option value="2080">Cairns Regional Council</option><option value="2250">Carpentaria Shire Council</option><option value="2260">Cassowary Coast Regional Council</option><option value="2270">Central Highlands Regional Council</option><option value="2310">Charters Towers Regional Council</option><option value="2330">Cherbourg Aboriginal Shire Council</option><option value="2450">Cloncurry Shire Council</option><option value="2500">Cook Shire Council</option><option value="2600">Croydon Shire Council</option><option value="2750">Diamantina Shire Council</option><option value="2770">Doomadgee Aboriginal Shire Council</option><option value="2810">Douglas Shire Council</option><option value="3100">Etheridge Shire Council</option><option value="3200">Flinders Shire Council</option><option value="3220">Fraser Coast Regional Council</option><option value="3360">Gladstone Regional Council</option><option value="3430">Gold Coast City Council</option><option value="3610">Goondiwindi Regional Council</option><option value="3620">Gympie Regional Council</option><option value="3800">Hinchinbrook Shire Council</option><option value="3830">Hope Vale Aboriginal Shire Council</option><option value="3960">Ipswich City Council</option><option value="3980">Isaac Regional Council</option><option value="4420">Kowanyama Aboriginal Shire Council</option><option value="4530">Livingstone Shire Council</option><option value="4570">Lockhart River Aboriginal Shire Council</option><option value="4580">Lockyer Valley Regional Council</option><option value="4590">Logan City Council</option><option value="4710">Longreach Regional Council</option><option value="4770">Mackay Regional Council</option><option value="4830">Mapoon Aboriginal Shire Council</option><option value="4860">Maranoa Regional Council</option><option value="4880">Mareeba Shire Council</option><option value="4800">McKinlay Shire Council</option><option value="5010">Moreton Bay City Council</option><option value="5250">Mornington Shire Council</option><option value="5300">Mount Isa City Council</option><option value="5600">Murweh Shire Council</option><option value="5670">Napranum Aboriginal Shire Council</option><option value="5740">Noosa Shire Council</option><option value="5760">North Burnett Regional Council</option><option value="5780">Northern Peninsula Area Regional Council</option><option value="5790">Palm Island Aboriginal Shire Council</option><option value="5800">Paroo Shire Council</option><option value="6070">Pormpuraaw Aboriginal Shire Council</option><option value="6150">Quilpie Shire Council</option><option value="6250">Redland City Council</option><option value="6300">Richmond Shire Council</option><option value="6370">Rockhampton Regional Council</option><option value="6510">Scenic Rim Regional Council</option><option value="6580">Somerset Regional Council</option><option value="6630">South Burnett Regional Council</option><option value="6660">Southern Downs Regional Council</option><option value="6720">Sunshine Coast Regional Council</option><option value="6820">Tablelands Regional Council</option><option value="6910">Toowoomba Regional Council</option><option value="6950">Torres Shire Council</option><option value="6960">Torres Strait Island Regional Council</option><option value="7010">Townsville City Council</option><option value="7300">Weipa Town</option><option value="7310">Western Downs Regional Council</option><option value="7340">Whitsunday Regional Council</option><option value="7400">Winton Shire Council</option><option value="7550">Woorabinda Aboriginal Shire Council</option><option value="7570">Wujal Wujal Aboriginal Shire Council</option><option value="7600">Yarrabah Aboriginal Shire Council</option>
+</select> 
+            
+        </div>
+        <div class="lga-selector searchContainer">
+            <span>Search by Address:</span>
+            <input id="addressField" title="Google Address Search" placeholder="Enter a location">
+        </div>
+        <div class="errorMessage" style="display: none;">
+            Unexpected error when requesting local government data. Please try again
+        </div>
+        <div class="notFoundMessage" style="display: none;">
+            No Local Government Authority was found matching the details provided.
+        </div>
+    </div>
+</div>
+
+<div id="lga_content"></div>
+
+<div class="mapContainer hide-lga-content" >
+    <div>
+        <div id="google-map"></div>
+        <div id="divisionContainer"></div>
+    </div>
+    <div>
+        <input type="checkbox" id="showDivisions" name="showDivisions" value="true" checked>
+        <label for="showDivisions">Show Divisional / Ward Boundaries</label>
+    </div>
+</div>
+
+                
+                
+                                
+                
+                                                            <!-- noindex -->
+<div class="content-audit">
+    <p class="last-updated">
+        <span>Last updated:</span> 
+        
+            16 Oct 2026
+        
+    </p>
+    
+</div>
+<!-- endnoindex -->
+                                                </main>
+                    </div>
+    </div>
+    
+    <!-- noindex -->
+        <footer class="footer dark-alt">
+
+    <div class="container">
+        
+        <h2>Department of Local Government, Water and Volunteers</h3>
+        
+        
+            <div class="col feedback">
+                
+                    <div class="footer-content">
+                        <h2>Contact us</h2><p>Get in touch for enquiries, feedback, complaints and compliments.</p><p class="detail"><span class="fa-light fa-phone primary" aria-hidden="true"></span> <strong>Phone: </strong>13 QGOV (13 74 68)</p><p class="detail"><span class="fa-light fa-envelope" aria-hidden="true"></span> <strong>Email:</strong> <a href="mailto:info@dlgwv.qld.gov.au">info@dlgwv.qld.gov.au</a></p>
+                    </div>
+                
+                
+                    <div class="footer-action">
+                        <a href="https://www.dlgwv.qld.gov.au/about-us/contact" class="button secondary dark">
+                            Contact us
+                        </a>
+                    </div>
+                
+            </div>
+        
+        
+
+        <div class="col gov-links">
+            <ul class="link-list" role="list">
+    <li><a href="https://www.qld.gov.au/legal/copyright">Copyright</a></li><li><a href="https://www.qld.gov.au/legal/disclaimer">Disclaimer</a></li><li><a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy/privacy">Privacy</a></li><li><a href="https://www.dlgwv.qld.gov.au/about-us/right-to-information-and-privacy">Right to Information</a></li><li><a href="https://www.qld.gov.au/help/accessibility">Accessibility</a></li><li><a href="http://www.smartjobs.qld.gov.au/">Jobs</a></li><li><a href="https://www.qld.gov.au/help/languages">Other languages</a></li>
+</ul>
+        </div>
+        
+        <div class="col social-links">    <h3>Follow us</h3>    <ul class="link-list social" role="list">    <li>        <a href="https://www.facebook.com/WaterQld">            <span class="fa-brands fa-facebook-f"></span>            <span class="title">Facebook</span>        </a>    </li>    <li>        <a href="https://au.linkedin.com/company/qld-local-government-water">            <span class="fa-brands fa-linkedin-in"></span>            <span class="title">LinkedIn</span>        </a>    </li>    <li>        <a href="https://www.youtube.com/channel/UCrP7uRaLSeTbfo7Bl5px17g">            <span class="fa-brands fa-youtube"></span>            <span class="title">YouTube</span>        </a>    </li>    </ul></div>
+
+        <div class="col footer-text">
+            <h2>Acknowledgement of Country</h2><p>We recognise all Aboriginal peoples and Torres Strait Islander peoples as the first people on the lands and waters across this sacred landscape where we live and work. We recognise all Elders, past and present, for their ongoing deep cultural and spiritual connections to this ancient landscape. We will continue to walk side by side and build a stronger future for all.</p><p class="copyright">&copy; The State of Queensland 2026 (Department of Local Government, Water and Volunteers)</p>
+        </div>
+        
+            <div class="footer-extra">
+                
+            </div>
+        
+    </div>
+</footer>
+
+
+    
+        <script>
+    var autoSuggestUrl = 'https://qdpi-search.funnelback.squiz.cloud/s/suggest.json?collection=qdpi~sp-rdmw';
+    //console.log(autoSuggestUrl);
+    
+    
+    var inputQuery = document.querySelectorAll('input[name=query][autocomplete=off].fb');
+    var autosuggestContainer = document.querySelectorAll('.autosuggest-container');
+    var autosuggestList = document.querySelectorAll(`.${autosuggestContainer[0].className} > ul`);
+    var autosuggestHeading = document.querySelectorAll(`.${autosuggestContainer[0].className} > p.h4`);
+    
+    
+    function autoSuggest(e, i) {
+        //console.log(e);
+        var inputQueryText = e.target.value;
+        if (inputQueryText.length > 2) {
+            autosuggestContainer[i].classList.add('active');
+            autosuggestHeading[i].querySelector('strong').innerHTML = inputQueryText;
+            const xhttp = new XMLHttpRequest();
+            xhttp.onload = function() {
+                var data = JSON.parse(this.responseText);
+                //console.log(data);
+                var html = '';
+                if (data.length > 0) {
+                    data.forEach(function(item) {
+                        html += '<li><a href="https://www.dlgwv.qld.gov.au/search-results?query=' + item.disp + '" class="directional-link">' + item.disp + '</a></li>'
+                    });
+                    
+                }
+                else {
+                    html = '<li><a href="https://www.dlgwv.qld.gov.au/search-results?query=' + inputQueryText + '" class="directional-link">No suggestions available. Continue search</a></li>';
+                }
+                autosuggestList[i].innerHTML = html;
+            }
+            xhttp.open('GET', autoSuggestUrl + '&fmt=json++&partial_query=' + inputQueryText);
+            xhttp.send();
+        }
+        else {
+            autosuggestContainer[i].classList.remove('active');
+        }
+    }
+    
+    
+    inputQuery.forEach(function(ele, i) {
+        ele.addEventListener('input', function(e) {
+            autoSuggest(e, i);
+        });
+        ele.addEventListener('focus', function(e) {
+            autosuggestContainer.forEach(function(ele) {
+                ele.classList.remove('active');
+            });
+            autoSuggest(e, i);
+        });
+        ele.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    });
+    
+    
+    document.querySelector("body").addEventListener('click', function() {
+        autosuggestContainer.forEach(function(ele) {
+            ele.classList.remove('active');
+        });
+    });
+    
+    
+    autosuggestContainer.forEach(function(ele) {
+        ele.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    });
+</script>
+    
+    
+    <input type="hidden" name="token" value="1ece90070cacc3507416d1f08b3abd4a0995ab6a"  class="sq-form-field" id="token" />    <!-- endnoindex -->
+
+
+</body>
+</html>

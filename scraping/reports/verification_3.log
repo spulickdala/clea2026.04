@@ -1,0 +1,13 @@
+PASS primary 2009-10 
+PASS primary 2010-11 
+PASS council mismatch 
+PASS combined substantive statements 
+PASS draft excluded 
+PASS generic finance not combined 
+PASS misleading annual link cannot certify financial-only PDF 
+PASS calendar report without invented fiscal period 
+PASS TOC headings not substantive 
+PASS unknown publication status 
+PASS revised final publication 
+PASS Unicode PDF minus in reporting period 
+classification tests passed

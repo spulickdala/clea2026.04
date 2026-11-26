@@ -1,0 +1,8 @@
+PASS public cross-host seed redirects, final canonical URL, original source and audit
+Checked seed rows: 1 ; validated: 0 ; failed: 1 ; unresolved: 0 
+PASS private seed redirects blocked and stale validated status removed
+PASS seed redirect option does not widen normal crawl scope
+Checked seed rows: 1 ; validated: 0 ; failed: 1 ; unresolved: 0 
+PASS strict redirect configuration retained
+Checked seed rows: 1 ; validated: 0 ; failed: 0 ; unresolved: 1 
+PASS unresolved seed cannot retain stale validated status

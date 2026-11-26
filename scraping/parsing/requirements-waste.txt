@@ -1,0 +1,2 @@
+# Tested with Python 3.12. Only convert imports this dependency.
+docling==2.69.1

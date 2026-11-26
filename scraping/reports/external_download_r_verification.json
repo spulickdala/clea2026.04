@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-11-25T22:58:18.297532+00:00",
+  "tests": [
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_external_reports.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_1.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_seed.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_2.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_classify.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_3.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_cli.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_4.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_rstudio.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_5.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_runner.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_6.log"
+    },
+    {
+      "command": [
+        "Rscript",
+        "tests/R/test_integration.R"
+      ],
+      "exit_code": 0,
+      "log": "reports/external_download_r_7.log"
+    }
+  ],
+  "all_passed": true,
+  "network_scope": "Only synthetic local HTTP fixtures; public transport resolver replaced solely in the external fixture test."
+}

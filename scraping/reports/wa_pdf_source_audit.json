@@ -1,0 +1,994 @@
+{
+  "source_sha256": "dfa77a07c616cc1fbe9552b97183ec82602cefdba76c507693d3d0fd4b1eb604",
+  "extraction_command": [
+    "pdftotext",
+    "-layout",
+    "-x",
+    "-2000",
+    "-y",
+    "-2000",
+    "-W",
+    "6000",
+    "-H",
+    "6000",
+    "/Users/spulick/code/clea2026.04/scraping/data/lgas/walga_lgas.pdf",
+    "-"
+  ],
+  "extracted_row_count": 139,
+  "rows": [
+    {
+      "council_name": "City of Albany",
+      "seed_url": "http://Albany.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Albany                   (08) 6820 3000   staff@albany.wa.gov.au          http://Albany.wa.gov.au"
+    },
+    {
+      "council_name": "City of Armadale",
+      "seed_url": "https://Armadale.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Armadale                 (08) 9394 5000   info@armadale.wa.gov.au         https://Armadale.wa.gov.au"
+    },
+    {
+      "council_name": "City of Bayswater",
+      "seed_url": "http://Bayswater.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Bayswater                (08) 9272 0622   mail@bayswater.wa.gov.au        http://Bayswater.wa.gov.au"
+    },
+    {
+      "council_name": "City of Belmont",
+      "seed_url": "http://Belmont.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Belmont                  (08) 9477 7222   belmont@belmont.wa.gov.au       http://Belmont.wa.gov.au"
+    },
+    {
+      "council_name": "City of Bunbury",
+      "seed_url": "http://Bunbury.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Bunbury                  (08) 9792 7000   records@bunbury.wa.gov.au       http://Bunbury.wa.gov.au"
+    },
+    {
+      "council_name": "City of Busselton",
+      "seed_url": "https://Busselton.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Busselton                (08) 9781 0444   city@busselton.wa.gov.au        https://Busselton.wa.gov.au"
+    },
+    {
+      "council_name": "City of Canning",
+      "seed_url": "https://Canning.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Canning                  (08) 9231 0606   Online form                     https://Canning.wa.gov.au"
+    },
+    {
+      "council_name": "City of Cockburn",
+      "seed_url": "https://Cockburn.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of                   Cockburn                 (08) 9411 3444   customer@cockburn.wa.gov.au     https://Cockburn.wa.gov.au"
+    },
+    {
+      "council_name": "City of Fremantle",
+      "seed_url": "https://Fremantle.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "City of    Fremantle                 (08) 9432 9999   info@fremantle.wa.gov.au          https://Fremantle.wa.gov.au"
+    },
+    {
+      "council_name": "City of Gosnells",
+      "seed_url": "https://Gosnells.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Gosnells             (08) 9397 3000   council@gosnells.wa.gov.au      https://Gosnells.wa.gov.au"
+    },
+    {
+      "council_name": "City of Greater Geraldton",
+      "seed_url": "https://cgg.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Greater Geraldton    (08) 9956 6600   council@cgg.wa.gov.au           https://cgg.wa.gov.au"
+    },
+    {
+      "council_name": "City of Joondalup",
+      "seed_url": "https://Joondalup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Joondalup            (08) 9400 4000   info@joondalup.wa.gov.au        https://Joondalup.wa.gov.au"
+    },
+    {
+      "council_name": "City of Kalamunda",
+      "seed_url": "http://Kalamunda.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Kalamunda            (08) 9257 9999   enquiries@kalamunda.wa.gov.au   http://Kalamunda.wa.gov.au"
+    },
+    {
+      "council_name": "City of Kalgoorlie-Boulder",
+      "seed_url": "https://ckb.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Kalgoorlie-Boulder   (08) 9021 9600   mailbag@ckb.wa.gov.au           https://ckb.wa.gov.au"
+    },
+    {
+      "council_name": "City of Karratha",
+      "seed_url": "http://Karratha.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Karratha             (08) 9186 8555   enquiries@karratha.wa.gov.au    http://Karratha.wa.gov.au"
+    },
+    {
+      "council_name": "City of Kwinana",
+      "seed_url": "https://Kwinana.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Kwinana              (08) 9439 0200   customer@kwinana.wa.gov.au      https://Kwinana.wa.gov.au"
+    },
+    {
+      "council_name": "City of Mandurah",
+      "seed_url": "https://Mandurah.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Mandurah             (08) 9550 3777   council@mandurah.wa.gov.au      https://Mandurah.wa.gov.au"
+    },
+    {
+      "council_name": "City of Melville",
+      "seed_url": "https://MelvilleCity.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of                   Melville             (08) 9364 0666   melinfo@melville.wa.gov.au      https://MelvilleCity.wa.gov.au"
+    },
+    {
+      "council_name": "City of Nedlands",
+      "seed_url": "https://Nedlands.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of    Nedlands                (08) 9273 3500   council@nedlands.wa.gov.au         https://Nedlands.wa.gov.au"
+    },
+    {
+      "council_name": "City of Perth",
+      "seed_url": "https://Perth.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of    Perth                   (08) 9461 3333   info.city@cityofperth.wa.gov.au    https://Perth.wa.gov.au"
+    },
+    {
+      "council_name": "City of Rockingham",
+      "seed_url": "http://Rockingham.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of    Rockingham              (08) 9528 0333   customer@rockingham.wa.gov.au      http://Rockingham.wa.gov.au"
+    },
+    {
+      "council_name": "City of South Perth",
+      "seed_url": "https://SouthPerth.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of    South Perth             (08) 9474 0777   enquiries@southperth.wa.gov.au     https://SouthPerth.wa.gov.au"
+    },
+    {
+      "council_name": "City of Stirling",
+      "seed_url": "https://Stirling.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of    Stirling                (08) 9205 8555   stirling@stirling.wa.gov.au        https://Stirling.wa.gov.au"
+    },
+    {
+      "council_name": "City of Subiaco",
+      "seed_url": "https://Subiaco.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "City of    Subiaco                 (08) 9237 9222   city@subiaco.wa.gov.au             https://Subiaco.wa.gov.au"
+    },
+    {
+      "council_name": "City of Swan",
+      "seed_url": "https://Swan.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "City of                   Swan                     (08) 9267 9267   swan@swan.wa.gov.au                  https://Swan.wa.gov.au"
+    },
+    {
+      "council_name": "City of Vincent",
+      "seed_url": "https://Vincent.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "City of                   Vincent                  (08) 9273 6000   mail@vincent.wa.gov.au               https://Vincent.wa.gov.au"
+    },
+    {
+      "council_name": "City of Wanneroo",
+      "seed_url": "https://Wanneroo.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "City of                   Wanneroo                 (08) 9405 5000   enquiries@wanneroo.wa.gov.au         https://Wanneroo.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Ashburton",
+      "seed_url": "https://Ashburton.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Ashburton                (08) 9188 4444   soa@ashburton.wa.gov.au         https://Ashburton.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Augusta Margaret River",
+      "seed_url": "https://AMRShire.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Augusta Margaret River   (08) 9780 5255   amrshire@amrshire.wa.gov.au     https://AMRShire.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Beverley",
+      "seed_url": "https://Beverley.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Beverley                 (08) 9646 1200   admin@beverley.wa.gov.au        https://Beverley.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Boddington",
+      "seed_url": "https://Boddington.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Boddington               (08) 9883 4999   shire@boddington.wa.gov.au      https://Boddington.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Boyup Brook",
+      "seed_url": "https://BoyupBrook.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Boyup Brook              (08) 9765 1200   shire@boyupbrook.wa.gov.au      https://BoyupBrook.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Bridgetown-Greenbushes",
+      "seed_url": "https://Bridgetown.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Bridgetown-Greenbushes   (08) 9761 1555   btnshire@bridgetown.wa.gov.au   https://Bridgetown.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Brookton",
+      "seed_url": "https://Brookton.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Brookton                 (08) 9642 1106   mail@brookton.wa.gov.au         https://Brookton.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Broome",
+      "seed_url": "http://Broome.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Broome                   (08) 9191 3456   shire@broome.wa.gov.au          http://Broome.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Broomehill-Tambellup",
+      "seed_url": "http://ShireBT.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Broomehill-Tambellup     (08) 9825 3555   mail@shirebt.wa.gov.au          http://ShireBT.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Bruce Rock",
+      "seed_url": "https://BruceRock.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Bruce Rock               (08) 9061 1377   admin@brucerock.wa.gov.au       https://BruceRock.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Capel",
+      "seed_url": "http://Capel.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Capel                    (08) 9727 0222   info@capel.wa.gov.au            http://Capel.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Carnamah",
+      "seed_url": "http://Carnamah.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Carnamah                 (08) 9951 7000   shire@carnamah.wa.gov.au        http://Carnamah.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Carnarvon",
+      "seed_url": "https://Carnarvon.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Carnarvon                (08) 9941 0000   shire@carnarvon.wa.gov.au       https://Carnarvon.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Chapman Valley",
+      "seed_url": "https://ChapmanValley.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Chapman Valley           (08) 9920 5011   cso@chapmanvalley.wa.gov.au     https://ChapmanValley.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Chittering",
+      "seed_url": "https://Chittering.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Chittering               (08) 9576 4600   chatter@chittering.wa.gov.au    https://Chittering.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Christmas Island",
+      "seed_url": "https://shire.gov.cx",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of                  Christmas Island         (08) 9164 8300   admin@shire.gov.cx              https://shire.gov.cx"
+    },
+    {
+      "council_name": "Shire of Cocos (Keeling) Islands",
+      "seed_url": "https://Shire.cc/en/",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Cocos (Keeling) Islands   (08) 9162 6649   info@cocos.wa.gov.au              https://Shire.cc/en/"
+    },
+    {
+      "council_name": "Shire of Collie",
+      "seed_url": "https://Collie.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Collie                    (08) 9734 9000   colshire@collie.wa.gov.au         https://Collie.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Coolgardie",
+      "seed_url": "https://Coolgardie.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Coolgardie                (08) 9080 2111   mail@coolgardie.wa.gov.au         https://Coolgardie.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Coorow",
+      "seed_url": "https://Coorow.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Coorow                    (08) 9952 0100   admin@coorow.wa.gov.au            https://Coorow.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Corrigin",
+      "seed_url": "https://Corrigin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Corrigin                  (08) 9063 2203   shire@corrigin.wa.gov.au          https://Corrigin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Cranbrook",
+      "seed_url": "https://Cranbrook.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Cranbrook                 (08) 9826 1008   shire@cranbrook.wa.gov.au         https://Cranbrook.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Cuballing",
+      "seed_url": "https://Cuballing.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Cuballing                 (08) 9883 6031   enquiries@cuballing.wa.gov.au     https://Cuballing.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Cue",
+      "seed_url": "https://Cue.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Cue                       (08) 9963 8600   shire@cue.wa.gov.au               https://Cue.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Cunderdin",
+      "seed_url": "https://Cunderdin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Cunderdin                 (08) 9635 2700   admin@cunderdin.wa.gov.au         https://Cunderdin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Dalwallinu",
+      "seed_url": "https://Dalwallinu.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Dalwallinu                (08) 9661 0500   shire@dalwallinu.wa.gov.au        https://Dalwallinu.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Dandaragan",
+      "seed_url": "https://Dandaragan.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Dandaragan                (08) 9652 0800   council@dandaragan.wa.gov.au      https://Dandaragan.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Dardanup",
+      "seed_url": "https://Dardanup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Dardanup                  (08) 9724 0000   records@dardanup.wa.gov.au        https://Dardanup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Denmark",
+      "seed_url": "https://Denmark.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Denmark                   (08) 9848 0300   enquiries@denmark.wa.gov.au       https://Denmark.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Derby-West Kimberley",
+      "seed_url": "https://sdwk.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Derby-West Kimberley      (08) 9191 0999   sdwk@sdwk.wa.gov.au               https://sdwk.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Donnybrook Balingup",
+      "seed_url": "http://Donnybrook-Balingup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Donnybrook Balingup       (08) 9780 4200   shire@donnybrook.wa.gov.au        http://Donnybrook-Balingup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Dowerin",
+      "seed_url": "https://Dowerin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Dowerin                   (08) 9631 1202   dowshire@dowerin.wa.gov.au        https://Dowerin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Dumbleyung",
+      "seed_url": "https://Dumbleyung.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Dumbleyung                (08) 9863 4012   ceo@dumbleyung.wa.gov.au          https://Dumbleyung.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Dundas",
+      "seed_url": "https://Dundas.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Dundas                    (08) 9039 1205   shire@dundas.wa.gov.au            https://Dundas.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of East Pilbara",
+      "seed_url": "http://EastPilbara.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   East Pilbara              (08) 9175 8000   admin@eastpilbara.wa.gov.au       http://EastPilbara.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Esperance",
+      "seed_url": "https://Esperance.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Esperance                 (08) 9071 0666   shire@esperance.wa.gov.au         https://Esperance.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Exmouth",
+      "seed_url": "https://Exmouth.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Exmouth                   (08) 9949 3000   records@exmouth.wa.gov.au         https://Exmouth.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Gingin",
+      "seed_url": "https://Gingin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Gingin                    (08) 9575 5100   mail@gingin.wa.gov.au             https://Gingin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Gnowangerup",
+      "seed_url": "http://Gnowangerup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Gnowangerup               (08) 9827 1007   gnpshire@gnowangerup.wa.gov.au    http://Gnowangerup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Goomalling",
+      "seed_url": "https://Goomalling.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Shire of   Goomalling                (08) 9629 1101   goshire@goomalling.wa.gov.au      https://Goomalling.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Halls Creek",
+      "seed_url": "https://HallsCreek.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Halls Creek          (08) 9168 6007   hcshire@hcshire.wa.gov.au       https://HallsCreek.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Harvey",
+      "seed_url": "https://Harvey.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Harvey               (08) 9729 0300   shire@harvey.wa.gov.au          https://Harvey.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Irwin",
+      "seed_url": "https://Irwin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Irwin                (08) 9927 0000   reception@irwin.wa.gov.au       https://Irwin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Jerramungup",
+      "seed_url": "http://Jerramungup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Jerramungup          (08) 9835 1022   council@jerramungup.wa.gov.au   http://Jerramungup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Katanning",
+      "seed_url": "https://Katanning.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Katanning            (08) 9821 9999   admin@katanning.wa.gov.au       https://Katanning.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Kellerberrin",
+      "seed_url": "https://Kellerberrin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Kellerberrin         (08) 9045 4006   shire@kellerberrin.wa.gov.au    https://Kellerberrin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Kent",
+      "seed_url": "https://Kent.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Kent                 (08) 9851 9780   admin@kent.wa.gov.au            https://Kent.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Kojonup",
+      "seed_url": "https://Kojonup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Kojonup              (08) 9831 2400   council@kojonup.wa.gov.au       https://Kojonup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Kondinin",
+      "seed_url": "http://Kondinin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Kondinin             (08) 9889 1006   cso@kondinin.wa.gov.au          http://Kondinin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Koorda",
+      "seed_url": "http://Koorda.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Koorda               (08) 9684 1219   shire@koorda.wa.gov.au          http://Koorda.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Kulin",
+      "seed_url": "https://Kulin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Kulin                (08) 9880 1204   enquiries@kulin.wa.gov.au       https://Kulin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Lake Grace",
+      "seed_url": "https://LakeGrace.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Lake Grace           (08) 9890 2500   shire@lakegrace.wa.gov.au       https://LakeGrace.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Laverton",
+      "seed_url": "https://Laverton.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Laverton             (08) 9031 1202   reception@laverton.wa.gov.au    https://Laverton.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Leonora",
+      "seed_url": "https://Leonora.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Leonora              (08) 9037 6044   admin@leonora.wa.gov.au         https://Leonora.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Manjimup",
+      "seed_url": "https://Manjimup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Manjimup             (08) 9771 7777   info@manjimup.wa.gov.au         https://Manjimup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Meekatharra",
+      "seed_url": "https://Meekatharra.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Meekatharra          (08) 9980 0600   shire@meekatharra.wa.gov.au     https://Meekatharra.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Menzies",
+      "seed_url": "https://Menzies.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Menzies              (08) 9024 2041   admin@menzies.wa.gov.au         https://Menzies.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Merredin",
+      "seed_url": "https://Merredin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Merredin             (08) 9041 1611   admin@merredin.wa.gov.au        https://Merredin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Mingenew",
+      "seed_url": "https://Mingenew.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Mingenew             (08) 9928 1102   ceo@mingenew.wa.gov.au          https://Mingenew.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Moora",
+      "seed_url": "https://Moora.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Moora                (08) 9651 0000   shire@moora.wa.gov.au           https://Moora.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Morawa",
+      "seed_url": "https://Morawa.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of                  Morawa               (08) 9971 1204   admin@morawa.wa.gov.au          https://Morawa.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Mount Magnet",
+      "seed_url": "http://MtMagnet.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Mount Magnet            (08) 9963 3000   ceo@mtmagnet.wa.gov.au             http://MtMagnet.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Mt Marshall",
+      "seed_url": "https://MtMarshall.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Mt Marshall             (08) 9685 1202   admin@mtmarshall.wa.gov.au         https://MtMarshall.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Mukinbudin",
+      "seed_url": "https://Mukinbudin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Mukinbudin              (08) 9047 2100   admin@mukinbudin.wa.gov.au         https://Mukinbudin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Mundaring",
+      "seed_url": "https://Mundaring.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Mundaring               (08) 9290 6666   shire@mundaring.wa.gov.au          https://Mundaring.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Murchison",
+      "seed_url": "https://Murchison.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Murchison               (08) 9963 7999   admin@murchison.wa.gov.au          https://Murchison.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Murray",
+      "seed_url": "https://Murray.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Murray                  (08) 9531 7777   mailbag@murray.wa.gov.au           https://Murray.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Nannup",
+      "seed_url": "https://Nannup.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Nannup                  (08) 9756 1018   nannup@nannup.wa.gov.au            https://Nannup.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Narembeen",
+      "seed_url": "https://Narembeen.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Narembeen               (08) 9064 7308   admin@narembeen.wa.gov.au          https://Narembeen.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Narrogin",
+      "seed_url": "https://Narrogin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Narrogin                (08) 9890 0900   enquiries@narrogin.wa.gov.au       https://Narrogin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Ngaanyatjarraku",
+      "seed_url": "http://Ngaanyatjarraku.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Ngaanyatjarraku         (08) 8956 7966   mail@ngaanyatjarraku.wa.gov.au     http://Ngaanyatjarraku.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Northam",
+      "seed_url": "https://Northam.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Northam                 (08) 9622 6100   records@northam.wa.gov.au          https://Northam.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Northampton",
+      "seed_url": "https://Northampton.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Northampton             (08) 9934 1202   council@northampton.wa.gov.au      https://Northampton.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Nungarin",
+      "seed_url": "http://Nungarin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Nungarin                (08) 9046 5006   cso1@nungarin.wa.gov.au            http://Nungarin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Peppermint Grove",
+      "seed_url": "https://PeppermintGrove.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Peppermint Grove        (08) 9286 8600   admin@peppermintgrove.wa.gov.au    https://PeppermintGrove.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Perenjori",
+      "seed_url": "http://Perenjori.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Perenjori               (08) 9973 0100   admin@perenjori.wa.gov.au          http://Perenjori.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Pingelly",
+      "seed_url": "https://Pingelly.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Pingelly                (08) 9887 1066   admin@pingelly.wa.gov.au           https://Pingelly.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Plantagenet",
+      "seed_url": "http://Plantagenet.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Plantagenet             (08) 9892 1111   info@sop.wa.gov.au                 http://Plantagenet.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Quairading",
+      "seed_url": "https://Quairading.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Quairading              (08) 9645 2400   shire@quairading.wa.gov.au         https://Quairading.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Ravensthorpe",
+      "seed_url": "https://Ravensthorpe.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Ravensthorpe            (08) 9839 0000   shire@ravensthorpe.wa.gov.au       https://Ravensthorpe.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Sandstone",
+      "seed_url": "https://Sandstone.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Sandstone               (08) 9963 5802   reception@sandstone.wa.gov.au      https://Sandstone.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Serpentine Jarrahdale",
+      "seed_url": "http://SJShire.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Serpentine Jarrahdale   (08) 9526 1111   info@sjshire.wa.gov.au             http://SJShire.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Shark Bay",
+      "seed_url": "https://SharkBay.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Shire of   Shark Bay               (08) 9948 1218   admin@sharkbay.wa.gov.au           https://SharkBay.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Tammin",
+      "seed_url": "https://Tammin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Tammin                   (08) 9637 0300   shire@tammin.wa.gov.au               https://Tammin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Three Springs",
+      "seed_url": "http://ThreeSprings.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Three Springs            (08) 9954 1001   ceo@threesprings.wa.gov.au           http://ThreeSprings.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Toodyay",
+      "seed_url": "https://Toodyay.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Toodyay                  (08) 9574 2258   records@toodyay.wa.gov.au            https://Toodyay.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Trayning",
+      "seed_url": "http://Trayning.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Trayning                 (08) 9683 1001   admin@trayning.wa.gov.au             http://Trayning.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Upper Gascoyne",
+      "seed_url": "https://UpperGascoyne.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Upper Gascoyne           (08) 9943 0988   admin@uppergascoyne.wa.gov.au        https://UpperGascoyne.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Victoria Plains",
+      "seed_url": "https://VictoriaPlains.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Victoria Plains          (08) 9628 7004   reception@victoriaplains.wa.gov.au   https://VictoriaPlains.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wagin",
+      "seed_url": "https://Wagin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wagin                    (08) 9861 1177   shire@wagin.wa.gov.au                https://Wagin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wandering",
+      "seed_url": "https://Wandering.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wandering                (08) 9884 1056   reception@wandering.wa.gov.au        https://Wandering.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Waroona",
+      "seed_url": "https://Waroona.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Waroona                  (08) 9733 7800   warshire@waroona.wa.gov.au           https://Waroona.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of West Arthur",
+      "seed_url": "https://WestArthur.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  West Arthur              (08) 9736 2222   shire@westarthur.wa.gov.au           https://WestArthur.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Westonia",
+      "seed_url": "https://Westonia.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Westonia                 (08) 9046 7063   shire@westonia.wa.gov.au             https://Westonia.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wickepin",
+      "seed_url": "https://Wickepin.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wickepin                 (08) 9888 1005   admin@wickepin.wa.gov.au             https://Wickepin.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Williams",
+      "seed_url": "https://Williams.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Williams                 (08) 9885 1005   shire@williams.wa.gov.au             https://Williams.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wiluna",
+      "seed_url": "https://Wiluna.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wiluna                   (08) 9981 8000   reception@wiluna.wa.gov.au           https://Wiluna.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wongan-Ballidu",
+      "seed_url": "https://Wongan.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wongan-Ballidu           (08) 9671 2500   shire@wongan.wa.gov.au               https://Wongan.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Woodanilling",
+      "seed_url": "https://Woodanilling.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Woodanilling             (08) 9823 1506   shire@woodanilling.wa.gov.au         https://Woodanilling.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wyalkatchem",
+      "seed_url": "http://Wyalkatchem.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wyalkatchem              (08) 9681 1166   general@wyalkatchem.wa.gov.au        http://Wyalkatchem.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Wyndham-East Kimberley",
+      "seed_url": "https://swek.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Wyndham-East Kimberley   (08) 9168 4100   mail@swek.wa.gov.au                  https://swek.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Yalgoo",
+      "seed_url": "https://Yalgoo.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Yalgoo                   (08) 9962 8042   pa@yalgoo.wa.gov.au                  https://Yalgoo.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of Yilgarn",
+      "seed_url": "https://Yilgarn.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  Yilgarn                  (08) 9049 1001   yilgarn@yilgarn.wa.gov.au            https://Yilgarn.wa.gov.au"
+    },
+    {
+      "council_name": "Shire of York",
+      "seed_url": "https://York.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Shire of                  York                     (08) 9641 2233   records@york.wa.gov.au               https://York.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Bassendean",
+      "seed_url": "https://Bassendean.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Town of                   Bassendean               (08) 9377 8000   mail@bassendean.wa.gov.au       https://Bassendean.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Cambridge",
+      "seed_url": "https://Cambridge.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Town of                   Cambridge                (08) 9347 6000   mail@cambridge.wa.gov.au        https://Cambridge.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Claremont",
+      "seed_url": "https://Claremont.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Town of                   Claremont                (08) 9285 4300   toc@claremont.wa.gov.au         https://Claremont.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Cottesloe",
+      "seed_url": "https://Cottesloe.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Town of    Cottesloe                 (08) 9285 5000   town@cottesloe.wa.gov.au          https://Cottesloe.wa.gov.au"
+    },
+    {
+      "council_name": "Town of East Fremantle",
+      "seed_url": "https://EastFremantle.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 1",
+      "source_excerpt": "Town of    East Fremantle            (08) 9339 9339   admin@eastfremantle.wa.gov.au     https://EastFremantle.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Mosman Park",
+      "seed_url": "https://MosmanPark.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Town of    Mosman Park             (08) 9383 6600   admin@mosmanpark.wa.gov.au         https://MosmanPark.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Port Hedland",
+      "seed_url": "https://PortHedland.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 2",
+      "source_excerpt": "Town of    Port Hedland            (08) 9158 9300   council@porthedland.wa.gov.au      https://PortHedland.wa.gov.au"
+    },
+    {
+      "council_name": "Town of Victoria Park",
+      "seed_url": "https://VictoriaPark.wa.gov.au",
+      "source_file": "walga_lgas.pdf",
+      "source_reference": "page 3",
+      "source_excerpt": "Town of                   Victoria Park            (08) 9311 8111   admin@vicpark.wa.gov.au              https://VictoriaPark.wa.gov.au"
+    }
+  ],
+  "notes": "Real supplied PDF data. Expanded layout rectangle recovers text outside nominal page bounds. No network requests. Source snapshot is not a claim of national completeness."
+}

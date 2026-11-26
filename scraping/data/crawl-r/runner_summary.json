@@ -1,0 +1,15 @@
+{
+  "council_id": "nsw-albury-city-council",
+  "batches": 1,
+  "max_pages_per_batch": 20,
+  "valid_pdf_files": 85,
+  "manifest_rows": 88,
+  "verified_rows": 0,
+  "frontier_status": {
+    "done": 149,
+    "incomplete": 17
+  },
+  "complete_discovery": false,
+  "output_dir": "/Users/spulick/code/clea2026.04/scraping/data/crawl-r",
+  "checked_at": "2026-11-25 12:33:05 UTC"
+}

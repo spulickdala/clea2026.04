@@ -1,0 +1,9 @@
+PASS public-only DNS, mixed answers, credentials and non-HTTP rejected
+[1] 1
+PASS external extensionless PDF, bounded viewer and cross-host redirect with provenance
+PASS no unrelated CDN crawl; private redirect and viewer depth blocked
+PASS external PDF resume avoids repeat download
+PASS previous outside-scope archive pages recovered automatically
+PASS persistent external-document count budget
+PASS persisted byte budget blocks HTTP before a request
+PASS oversized/aborted transfer conservatively consumes reserved byte budget

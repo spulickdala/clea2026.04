@@ -1,0 +1,51 @@
+Check 0. Hybrid v4 (3G) vs v3 (3.3): 548 LGAs in common (v4 has 548; v3 548); max absolute difference in end-year population FY26-FY30: 0, 0, 0, 0, 0 
+Hybrid LGAs: 548; Hybrid national population FY25 (adjusted) 27610313 -> FY30 29331931 
+LGAs taking part in the blend (ERP >= 5000 at June 2025): 369 of 548 
+Flat assumption: average monthly approvals over the 12 months to June 2026 (2025-07 to 2026-06), held flat from July 2026. 
+National expected completions, and the share of each year resting on the flat assumption: 
+   fy completions pct_on_flat_assumption
+ 2026      184455                      0
+ 2027      190580                     13
+ 2028      194032                     71
+ 2029      201470                     83
+ 2030      201840                     99 
+
+Check 5. SA4 and GCCSA totals equal Hybrid's in every FY (max absolute difference in people, over all SA4s / GCCSAs): 
+   FY2026: SA4 1.16e-10; GCCSA 9.31e-10; national 7.45e-09 
+   FY2027: SA4 2.33e-10; GCCSA 1.86e-09; national 1.86e-08 
+   FY2028: SA4 1.16e-10; GCCSA 9.31e-10; national 2.24e-08 
+   FY2029: SA4 1.16e-10; GCCSA 1.86e-09; national 1.12e-08 
+   FY2030: SA4 2.33e-10; GCCSA 2.79e-09; national 2.98e-08 
+Blended share sums to 1 within each blended SA4-year: TRUE 
+Negative blended populations: 0; LGAs whose blended growth differs from Hybrid in FY26-30 total: 291 
+Rules applied (LGA count, FY26): blended = 286; not in blend (small LGA) = 179; SA4 growth too small: Hybrid kept = 72; single LGA in SA4: Hybrid kept = 11 
+   SA4s kept at Hybrid in FY26: Australian Capital Territory; Brisbane - East; Brisbane - West; Central Coast; Far West and Orana; Gold Coast; Hobart; Logan - Beaudesert; New England and North West; Northern Territory - Outback; Queensland - Outback; Riverina; Shepparton; South Australia - Outback; Sydney - Blacktown; Sydney - Northern Beaches; Sydney - Outer South West; Sydney - Sutherland; Tasmania - South East; Tasmania - West and North West; Toowoomba; Victoria - North West; Warrnambool and South West 
+   Blended SA4-years where Hybrid's share has an LGA outside -25%..125% of the SA4 (unstable Hybrid shares): 5 
+
+Top 20 movers (end-FY30 population, blended minus Hybrid):
+             LGA             state                                    SA4 hybrid_growth_FY26_30 blended_growth_FY26_30 change pct_of_FY30_pop
+          Camden   New South Wales                    Sydney - South West                 35777                  23773 -12004            -6.6
+        Wanneroo Western Australia                     Perth - North West                 22325                  33389  11064             4.1
+         Wyndham          Victoria                       Melbourne - West                 55585                  46225  -9360            -2.3
+       Fairfield   New South Wales                    Sydney - South West                  1211                   9291   8080             3.8
+       Melbourne          Victoria                      Melbourne - Inner                 -3766                   2289   6055             3.1
+        Stirling Western Australia                     Perth - North West                 20135                  14160  -5975            -2.2
+       Joondalup Western Australia                     Perth - North West                 11078                   5988  -5089            -2.7
+     Wollondilly   New South Wales Sydney - Outer West and Blue Mountains                  7841                  12907   5067             7.2
+          Melton          Victoria                       Melbourne - West                 41806                  46198   4392             1.6
+   Bayside (NSW)   New South Wales          Sydney - City and Inner South                 12613                   8329  -4284            -2.1
+          Sydney   New South Wales          Sydney - City and Inner South                  2927                   7211   4284             1.7
+      Rockingham Western Australia                     Perth - South West                 13770                  17914   4144             2.4
+ Kingston (Vic.)          Victoria                Melbourne - Inner South                 11760                   7820  -3940            -2.2
+           Yarra          Victoria                      Melbourne - Inner                  6692                   2767  -3925            -3.6
+       Liverpool   New South Wales                    Sydney - South West                 21244                  25169   3924             1.4
+      Inner West   New South Wales                    Sydney - Inner West                 10794                   7039  -3755            -1.8
+        Armadale Western Australia                     Perth - South East                 14940                  18639   3699             2.9
+        Melville Western Australia                     Perth - South West                 10017                   6342  -3675            -2.9
+       Bayswater Western Australia                     Perth - North East                  8099                   4436  -3664            -4.3
+            Swan Western Australia                     Perth - North East                 23749                  27114   3365             1.6
+
+Summary: total absolute reallocation (people moved, end FY30):  141261 ; LGAs moving more than 1% of FY30 pop:  143 
+
+Mean (across SA4-LGA rows) share of completions on the flat assumption, by FY: 2026:0  2027:13  2028:78  2029:90  2030:99 
+Done.

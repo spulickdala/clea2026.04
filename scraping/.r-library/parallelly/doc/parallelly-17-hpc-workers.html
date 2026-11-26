@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parallel Workers on High-Performance Compute Environments</title>
+<style>
+body {
+  font-family: sans-serif;
+  line-height: 1.6;
+  padding-left: 3ex;
+  padding-right: 3ex;
+  background-color: white;
+  color: black;
+}
+
+a {
+  color: #4183C4;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  margin: 2ex 0 1ex;
+  padding: 0;
+  font-weight: bold;
+  -webkit-font-smoothing: antialiased;
+  cursor: text;
+  position: relative;
+}
+
+h2 {
+  border-bottom: 1px solid #cccccc;
+}
+
+code {
+  margin: 0 2px;
+  padding: 0 5px;
+  white-space: nowrap;
+  border: 1px solid #eaeaea;
+  background-color: #f8f8f8;
+  border-radius: 3px;
+}
+
+pre code {
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  border: none;
+  background: transparent;
+}
+
+pre {
+  background-color: #f8f8f8;
+  border: 1px solid #cccccc;
+  line-height: 2.5x;
+  overflow: auto;
+  padding: 0.6ex 1ex;
+  border-radius: 3px;
+}
+
+pre code {
+  background-color: transparent;
+  border: none;
+}
+</style>
+</head>
+<body>
+<h1>Parallel Workers on High-Performance Compute Environments</h1>
+<!--
+%\VignetteIndexEntry{Parallel Workers on High-Performance Compute Environments}
+%\VignetteAuthor{Henrik Bengtsson}
+%\VignetteKeyword{R}
+%\VignetteKeyword{package}
+%\VignetteKeyword{vignette}
+%\VignetteKeyword{HPC}
+%\VignetteEngine{parallelly::selfonly}
+-->
+<h1>Introduction</h1>
+<p>This vignette illustrates how to launch parallel workers in high-performance compute (HPC) environments. The examples show how to launch both single-node and multi-node workers as allotted by the job schedulers and reflected by <code>parallelly::availableWorkers()</code>.</p>
+<p>On many HPC clusters, SSH access to compute nodes is disabled.
+Instead, parallel workers on other compute nodes that are part of
+the same job are launched via the job scheduler. All examples below
+use <code>rshcmd = &quot;&lt;hpc&gt;&quot;</code> for this. It identifies the job scheduler from
+the environment variables of the job that R runs in, and uses the
+corresponding launcher:</p>
+<ul>
+<li><code>&quot;&lt;srun&gt;&quot;</code> (Slurm), if <code>SLURM_JOB_ID</code> is set</li>
+<li><code>&quot;&lt;qrsh&gt;&quot;</code> (Grid Engine), if <code>PE_HOSTFILE</code> is set</li>
+<li><code>&quot;&lt;pjrsh&gt;&quot;</code> (Fujitsu Technical Computing Suite), if <code>PJM_JOBID</code> is set</li>
+</ul>
+<p>If none of them are set, <code>rshcmd = &quot;&lt;hpc&gt;&quot;</code> produces an error. Use <code>rshcmd = c(&quot;&lt;hpc&gt;&quot;, &quot;&lt;ssh&gt;&quot;)</code> to have it fall back to SSH.</p>
+<h1>Examples</h1>
+<h2>Example: Launch parallel workers via the Slurm job scheduler</h2>
+<p>‘Slurm’ is a high-performance compute (HPC) job scheduler where one can request compute resources on multiple nodes, each running multiple cores.</p>
+<p>Consider the following two files: <code>script.sh</code> and <code>script.R</code>.</p>
+<p>script.sh:</p>
+<pre><code class="language-sh">#! /usr/bin/env bash
+#SBATCH --mem-per-cpu=100M    ## 100 MiB RAM per worker
+#SBATCH --time=00:10:00       ## 10 minutes runtime 
+#SBATCH --nodes=4             ## 4 compute nodes
+#SBATCH --ntasks=16           ## 16 compute tasks
+#SBATCH --cpus-per-task=1     ## 1 CPU per task (=&gt; 16 workers)
+
+echo &quot;Information on R:&quot;
+Rscript --version
+
+echo &quot;Running R script:&quot;
+Rscript script.R
+</code></pre>
+<p>script.R:</p>
+<pre><code class="language-r">library(parallelly)
+library(parallel)
+
+cl &lt;- makeClusterPSOCK(
+  availableWorkers(),
+  rshcmd = &quot;&lt;hpc&gt;&quot;,
+  rscript_startup = quote(options(mc.cores = 1L))
+)
+print(cl)
+
+# Perform calculations in parallel
+X &lt;- 1:100
+y &lt;- parLapply(cl = cl, X, fun = sqrt)
+y &lt;- unlist(y)
+z &lt;- sum(y)
+print(z)
+
+stopCluster(cl)
+</code></pre>
+<p>The <code>script.sh</code> file is a job script that we submit to the scheduler that runs the R script <code>script.R</code> when launched. We can submit <code>script.sh</code> as:</p>
+<pre><code class="language-sh">$ sbatch script.sh
+</code></pre>
+<p>This will request 16 tasks (CPU slots) across 4 compute nodes.</p>
+<p>Note how <code>rshcmd = &quot;&lt;hpc&gt;&quot;</code> makes parallel workers to be launched via
+Slurm’s <code>srun</code> command from the main R session. Since R runs in a
+Slurm job, <code>SLURM_JOB_ID</code> is set, and <code>&quot;&lt;hpc&gt;&quot;</code> therefore resolves to
+<code>&quot;&lt;srun&gt;&quot;</code>. By design, argument <code>rshcmd</code>
+is only used for workers running on <em>other</em> machines - the argument is
+ignored for the workers that are launched on the current machine.
+This is what makes the above setup to work regardless whether the
+workers are on the current or other machines, or a mix.</p>
+<p>Note also that the default, built-in approach to connect to other
+machines via SSH does not work on HPC clusters where SSH to compute
+nodes is disabled. In contrast, <code>srun</code> establishes the connection for
+us.</p>
+<p>Specifically, <code>&quot;&lt;srun&gt;&quot;</code> launches each worker using:</p>
+<pre><code class="language-sh">srun --exact --overlap --overcommit --nodes=1 --ntasks=1 --cpus-per-task=1 -w &lt;hostname&gt; ...
+</code></pre>
+<p>The <code>--cpus-per-task=1</code> Slurm option makes sure each worker launched
+via <code>srun</code> is allotted a single CPU. The <code>--overcommit</code> option is
+needed for older versions of Slurm, e.g. Slurm 21.08, where otherwise
+a worker waits for the CPUs of the other workers on the same machine,
+despite <code>--overlap</code>. If you need different <code>srun</code> options, you can
+specify them explicitly, e.g. <code>rshcmd = c(&quot;srun&quot;, &quot;--exact&quot;, &quot;--overlap&quot;, &quot;--nodes=1&quot;, &quot;--ntasks=1&quot;, &quot;--cpus-per-task=1&quot;, &quot;-w&quot;)</code>.
+Note that if you are on an older version of Slurm, e.g. Slurm 21.08,
+you need to include <code>--overcommit</code> as well.</p>
+<p>Here is the output from one such run, where the scheduler happened to
+allot the slots across 3 machines:</p>
+<pre><code class="language-sh">Information on R:
+Rscript (R) version 4.6.1 (2026-06-24)
+Running R script:
+Socket cluster with 16 nodes where 10 nodes are on host 'localhost'
+(R version 4.6.1 (2026-06-24), platform x86_64-pc-linux-gnu), 2 
+nodes are on host 'node14' (R version 4.6.1 (2026-06-24), 
+platform x86_64-pc-linux-gnu), 2 nodes are on host 'node15' (R
+version 4.6.1 (2026-06-24), platform x86_64-pc-linux-gnu), 2 nodes
+are on host 'node16' (R version 4.6.1 (2026-06-24), platform 
+x86_64-pc-linux-gnu)
+[1] 671.4629
+</code></pre>
+<p>What <code>availableCores()</code> and <code>availableWorkers()</code> return depends on
+what we request from Slurm, and on where R runs, i.e. in the job
+script, in the interactive shell of <code>salloc</code>, or in a task launched
+by <code>srun</code>. Here is what they returned on real Slurm clusters, where
+<code>n1</code> is the machine running the job script:</p>
+<table>
+<thead>
+<tr>
+<th>Slurm options</th>
+<th>Where R runs</th>
+<th><code>availableCores()</code></th>
+<th><code>availableWorkers()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(none), hyperthreaded</td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code></td>
+</tr>
+<tr>
+<td>(none), not hyperthreaded</td>
+<td>job script</td>
+<td>1</td>
+<td>1 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--ntasks=16 --cpus-per-task=1</code></td>
+<td>job script</td>
+<td>16</td>
+<td>16 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--nodes=1 --ntasks=4</code></td>
+<td>job script</td>
+<td>4</td>
+<td>4 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--nodes=1 --ntasks=4 --cpus-per-task=2</code></td>
+<td>job script</td>
+<td>8</td>
+<td>8 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--ntasks=1 --cpus-per-task=4</code></td>
+<td>job script</td>
+<td>4</td>
+<td>4 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--cpus-per-task=3</code>, hyperthreaded</td>
+<td>job script</td>
+<td>4</td>
+<td>4 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--cpus-per-task=3</code>, not hyperthreaded</td>
+<td>job script</td>
+<td>3</td>
+<td>3 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--nodes=1 --exclusive</code></td>
+<td>job script</td>
+<td>all CPUs on <code>n1</code>, e.g. 336</td>
+<td>all CPUs × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=2</code>, hyperthreaded</td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=2</code>, not hyperthreaded</td>
+<td>job script</td>
+<td>1</td>
+<td>1 × <code>n1</code>, 1 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks-per-node=2</code></td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=4 --cpus-per-task=2</code></td>
+<td>job script</td>
+<td>6</td>
+<td>6 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=16</code></td>
+<td>job script</td>
+<td>9</td>
+<td>9 × <code>n1</code>, 8 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=16</code>, another cluster</td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 14 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=16 --cpus-per-task=3</code></td>
+<td>job script</td>
+<td>46</td>
+<td>46 × <code>n1</code>, 4 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=4 --ntasks=16 --cpus-per-task=1</code></td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 10 × <code>n2</code>, 2 × <code>n3</code>, 2 × <code>n4</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=4</code></td>
+<td><code>salloc</code> shell</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2</code></td>
+<td><code>srun</code> task</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=1-2 --ntasks=16</code></td>
+<td><code>srun</code> task</td>
+<td>1</td>
+<td>16 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>--nodes=2 --ntasks=4 --cpus-per-task=3</code></td>
+<td><code>srun</code> task</td>
+<td>3</td>
+<td>9 × <code>n1</code>, 4 × <code>n2</code></td>
+</tr>
+</tbody>
+</table>
+<p>Note how <code>availableWorkers()</code> returns 1 worker per CPU allotted,
+not 1 per task, and how <code>availableCores()</code> returns the number of
+CPUs allotted on the current machine. Slurm does not necessarily
+spread the CPUs evenly across machines, and the machine running the
+job script does not necessarily get the most. For instance,
+<code>--nodes=2 --ntasks=16</code> gave 9 + 8 CPUs on one cluster and 2 + 14 on
+another. Also, on machines with hyperthreading, Slurm allots whole
+CPU cores, meaning that, for instance, <code>--cpus-per-task=3</code> may result
+in 4 CPUs. In a task launched by <code>srun</code>, <code>availableCores()</code> returns
+the number of CPUs of that task, whereas <code>availableWorkers()</code> still
+returns all the workers of the job.</p>
+<h2>Example: Launch parallel workers via the Grid Engine job scheduler</h2>
+<p>‘Grid Engine’ is a high-performance compute (HPC) job scheduler where
+one can request compute resources on multiple nodes, each running
+multiple cores. Examples of Grid Engine schedulers are Oracle Grid
+Engine (formerly Sun Grid Engine), Univa Grid Engine, and Son of Grid
+Engine - all commonly referred to as SGE schedulers. Each SGE cluster
+may have its own configuration with its own way of requesting
+parallel slots.</p>
+<p>Consider the following two files: <code>script.sh</code> and <code>script.R</code>.</p>
+<p>script.sh:</p>
+<pre><code class="language-sh">#! /usr/bin/env bash
+#$ -cwd               ## Run in current working directory
+#$ -j y               ## Merge stdout and stderr
+#$ -l mem_free=100M   ## 100 MiB RAM per slot
+#$ -l h_rt=00:10:00   ## 10 minutes runtime 
+#$ -pe mpi 8          ## 8 compute slots
+
+echo &quot;Information on R:&quot;
+Rscript --version
+
+echo &quot;Running R script:&quot;
+Rscript script.R
+</code></pre>
+<p>script.R:</p>
+<pre><code class="language-r">library(parallelly)
+library(parallel)
+
+cl &lt;- makeClusterPSOCK(
+  availableWorkers(),
+  rshcmd = &quot;&lt;hpc&gt;&quot;,
+  rscript_startup = quote(options(mc.cores = 1L))
+)
+print(cl)
+
+# Perform calculations in parallel
+X &lt;- 1:100
+y &lt;- parLapply(cl = cl, X, fun = sqrt)
+y &lt;- unlist(y)
+z &lt;- sum(y)
+print(z)
+
+stopCluster(cl)
+</code></pre>
+<p>The <code>script.sh</code> file is a job script that we submit to the scheduler
+that runs the R script <code>script.R</code> when launched. If we submit
+<code>script.sh</code> as:</p>
+<pre><code class="language-sh">$ qsub script.sh
+</code></pre>
+<p>it will by default request 8 slots - on one or more machines,
+which then R and <strong>parallelly</strong> will set up a parallel cluster
+on. Exactly on which machines depends on where the job scheduler finds
+these requested slots.</p>
+<p>Note how <code>rshcmd = &quot;&lt;hpc&gt;&quot;</code> makes parallel workers to be launched via
+SGE’s <code>qrsh</code> command from the main R session. Since R runs in a
+parallel environment of an SGE job, <code>PE_HOSTFILE</code> is set, and <code>&quot;&lt;hpc&gt;&quot;</code>
+therefore resolves to <code>&quot;&lt;qrsh&gt;&quot;</code>, which launches each worker using
+<code>qrsh -inherit -nostdin -V &lt;hostname&gt; ...</code>. By design, argument <code>rshcmd</code>
+is only used for workers running on <em>other</em> machines - the argument is
+ignored for the workers that are launched on the current machine.
+This is what makes the above setup to work regardless whether the
+workers are on the current or other machines, or a mix.</p>
+<p>Note also that the default, built-in approach to connect to other
+machines via SSH does not work on HPC clusters where SSH to compute
+nodes is disabled. In contrast, <code>qrsh</code> establishes the connection for
+us.</p>
+<p>Here is the output from one such run, where the scheduler happened to
+allot the slots across 3 machines:</p>
+<pre><code class="language-sh">Information on R:
+Rscript (R) version 4.6.1 (2026-06-24)
+Running R script:
+Socket cluster with 8 nodes where 4 nodes are on host ‘localhost’
+(R version 4.6.1 (2026-06-24), platform x86_64-pc-linux-gnu), 3
+nodes are on host ‘node130’ (R version 4.6.1 (2026-06-24), 
+platform x86_64-pc-linux-gnu), 1 node is on host ‘node16’ (R 
+version 4.6.1 (2026-06-24), platform x86_64-pc-linux-gnu)
+[1] 671.4629
+</code></pre>
+<p>How SGE distributes the requested slots across machines depends on
+the <code>allocation_rule</code> setting of the parallel environment (PE), which
+we can inspect using <code>qconf -sp &lt;pe&gt;</code>. Here is what
+<code>availableCores()</code> and <code>availableWorkers()</code> returned on a real SGE
+cluster, where <code>n1</code> is the machine running the job script. The last
+two rows are for processes launched via <code>qrsh -inherit</code>, e.g. parallel
+workers launched using <code>rshcmd = &quot;&lt;qrsh&gt;&quot;</code>:</p>
+<table>
+<thead>
+<tr>
+<th>SGE options</th>
+<th>Allocation rule</th>
+<th>Where R runs</th>
+<th><code>availableCores()</code></th>
+<th><code>availableWorkers()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(none)</td>
+<td>-</td>
+<td>job script</td>
+<td>1</td>
+<td><code>localhost</code></td>
+</tr>
+<tr>
+<td><code>-pe smp 1</code></td>
+<td><code>$pe_slots</code></td>
+<td>job script</td>
+<td>1</td>
+<td>1 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>-pe smp 4</code></td>
+<td><code>$pe_slots</code></td>
+<td>job script</td>
+<td>4</td>
+<td>4 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>-pe smp 16</code></td>
+<td><code>$pe_slots</code></td>
+<td>job script</td>
+<td>16</td>
+<td>16 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>-pe smp 4 -binding linear:4</code></td>
+<td><code>$pe_slots</code></td>
+<td>job script</td>
+<td>4</td>
+<td>4 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi 8</code>, fits on 1 machine</td>
+<td><code>$fill_up</code></td>
+<td>job script</td>
+<td>8</td>
+<td>8 × <code>n1</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi 4</code>, spans 2 machines</td>
+<td><code>$fill_up</code></td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi 16</code>, spans 4 machines</td>
+<td><code>$fill_up</code></td>
+<td>job script</td>
+<td>3</td>
+<td>3 × <code>n1</code>, 10 × <code>n2</code>, 1 × <code>n3</code>, 2 × <code>n4</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi-2 4</code></td>
+<td><code>2</code></td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi-2 8</code></td>
+<td><code>2</code></td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code>, 2 × <code>n3</code>, 2 × <code>n4</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi-2 16</code></td>
+<td><code>2</code></td>
+<td>job script</td>
+<td>2</td>
+<td>2 × <code>n1</code>, 2 × <code>n2</code>, …, 2 × <code>n8</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi-2 16</code></td>
+<td><code>2</code></td>
+<td><code>qrsh -inherit</code> on <code>n1</code></td>
+<td>2</td>
+<td>2 × <code>localhost</code></td>
+</tr>
+<tr>
+<td><code>-pe mpi-2 16</code></td>
+<td><code>2</code></td>
+<td><code>qrsh -inherit</code> on another machine</td>
+<td>2</td>
+<td>2 × <code>localhost</code></td>
+</tr>
+</tbody>
+</table>
+<p>Per <code>man sge_pe</code>, the <code>$pe_slots</code> rule places all slots on a single
+machine, <code>$fill_up</code> fills up one machine before moving on to the next
+one, as in the above example run, and a fixed number, here 2, places
+that many slots on each machine. In all cases, <code>availableCores()</code>
+returns the number of slots on the current machine. This is also true
+for processes launched via <code>qrsh -inherit</code>, both on the machine
+running the job script and on the other machines, where
+<code>availableWorkers()</code> returns that many workers on <code>localhost</code>.</p>
+<p>Although they look like ones, note that <code>$pe_slots</code> and <code>$fill_up</code> are <em>not</em> environment variables, but SGE allocation rules. SGE allocation rules are described in <code>man sge_pe</code>.</p>
+<h2>Example: Launch parallel workers via the Fujitsu Technical Computing Suite job scheduler</h2>
+<p>The ‘Fujitsu Technical Computing Suite’ is a high-performance compute
+(HPC) job scheduler where one can request compute resources on
+multiple nodes, each running multiple cores.</p>
+<p>Consider the following two files: <code>script.sh</code> and <code>script.R</code>.</p>
+<p>script.sh:</p>
+<pre><code class="language-sh">#! /usr/bin/env bash
+
+echo &quot;Information on R:&quot;
+Rscript --version
+
+echo &quot;Running R script:&quot;
+Rscript script.R
+</code></pre>
+<p>script.R:</p>
+<pre><code class="language-r">library(parallelly)
+library(parallel)
+
+cl &lt;- makeClusterPSOCK(
+  availableWorkers(),
+  rshcmd = &quot;&lt;hpc&gt;&quot;,
+  rscript_startup = quote(options(mc.cores = 1L))
+)
+print(cl)
+
+# Perform calculations in parallel
+X &lt;- 1:100
+y &lt;- parLapply(cl = cl, X, fun = sqrt)
+y &lt;- unlist(y)
+z &lt;- sum(y)
+print(z)
+
+stopCluster(cl)
+</code></pre>
+<p>The <code>script.sh</code> file is a job script that we submit to the scheduler
+that runs the R script <code>script.R</code> when launched. We can submit
+<code>script.sh</code> as:</p>
+<pre><code class="language-sh">$ pjsub -L vnode=3 -L vnode-core=18 script.sh
+</code></pre>
+<p>to request 18 CPU cores on 3 compute nodes, which in total
+requests 3*18=54 compute slots.</p>
+<p>Note how <code>rshcmd = &quot;&lt;hpc&gt;&quot;</code> makes parallel workers to be launched via
+the Fujitsu Technical Computing Suite’s <code>pjrsh</code> command from the main
+R session. Since R runs in a PJM job, <code>PJM_JOBID</code> is set, and
+<code>&quot;&lt;hpc&gt;&quot;</code> therefore resolves to <code>&quot;&lt;pjrsh&gt;&quot;</code>, which launches each
+worker using <code>pjrsh &lt;hostname&gt; ...</code>. As in the above examples,
+argument <code>rshcmd</code> is only used for workers running on <em>other</em>
+machines.</p>
+<h1>Avoid overusing the CPUs via nested parallelism</h1>
+<p>In all of the above examples, the parallel workers are set up with
+<code>rscript_startup = quote(options(mc.cores = 1L))</code>. This sets R option
+<code>mc.cores</code> to 1 in each worker, which makes <code>availableCores()</code>
+report a single CPU core when called in a worker.</p>
+<p>This matters for workers running on the same machine as the main R
+session. They are launched directly, rather than via the job
+scheduler, which means they inherit the settings of the main R
+session. For example, if the job scheduler allotted 8 CPU cores
+on that machine, <code>availableCores()</code> would report 8 cores in each
+of the 8 workers there. If the code evaluated by the workers
+parallelizes further based on <code>availableCores()</code>, e.g.</p>
+<pre><code class="language-r">y &lt;- parLapply(cl = cl, X, fun = function(x) {
+  parallel::mclapply(x, FUN = slow_fcn, mc.cores = parallelly::availableCores())
+})
+</code></pre>
+<p>then there could be up to 64 R processes competing for 8 CPU
+cores.
+With <code>mc.cores = 1L</code>, <code>mclapply()</code> runs sequentially in each worker,
+which avoids overusing the CPUs.</p>
+<p>This is not needed when using the cluster via the <strong><a href="https://future.futureverse.org">future</a></strong>
+framework, e.g. <code>plan(cluster, workers = cl)</code>, because futures are
+evaluated with <code>mc.cores</code> set to 1 on parallel workers.</p>
+</body>
+</html>

@@ -1,0 +1,83 @@
+PASS failed validation stops with real reason; original seed URL preserved
+
+queued 
+     1 
+
+queued 
+     1 
+$council_id
+[1] "nsw-albury-city-council"
+
+$batches
+[1] 2
+
+$max_pages_per_batch
+[1] 2
+
+$valid_pdf_files
+[1] 0
+
+$manifest_rows
+[1] 0
+
+$verified_rows
+[1] 0
+
+$frontier_status
+$frontier_status$queued
+[1] 1
+
+
+$complete_discovery
+[1] FALSE
+
+$output_dir
+[1] "/Users/spulick/.hermes/cache/scratch/runner-test-1507a60f00638/bounded"
+
+$checked_at
+[1] "2026-11-25 23:08:11 UTC"
+
+PASS bounded batches; zero PDFs cannot be reported as success
+PASS invalid budget rejected before network
+
+done 
+   1 
+$council_id
+[1] "nsw-albury-city-council"
+
+$batches
+[1] 1
+
+$max_pages_per_batch
+[1] 20
+
+$valid_pdf_files
+[1] 1
+
+$manifest_rows
+[1] 1
+
+$verified_rows
+[1] 0
+
+$frontier_status
+$frontier_status$done
+[1] 1
+
+
+$complete_discovery
+[1] TRUE
+
+$output_dir
+[1] "/Users/spulick/.hermes/cache/scratch/runner-test-1507a60f00638/success"
+
+$checked_at
+[1] "2026-11-25 23:08:12 UTC"
+
+PASS valid PDF bytes/hash checked; no invented verified coverage; approved host scoped to pilot
+Using observed HTTPS destination for Albury; validating it before crawling.
+Using observed HTTPS destination for Albury; validating it before crawling.
+Crawling nsw-albury-city-council: batch 1/2 (up to 2 frontier items)
+Crawling nsw-albury-city-council: batch 2/2 (up to 2 frontier items)
+Using observed HTTPS destination for Albury; validating it before crawling.
+Crawling nsw-albury-city-council: batch 1/3 (up to 20 frontier items)

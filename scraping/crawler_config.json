@@ -1,0 +1,21 @@
+{
+  "start_year": 2010,
+  "end_year": null,
+  "user_agent": "AustralianCouncilReportsResearch/0.1 (configure a contact before a live crawl)",
+  "delay_seconds": 2.0,
+  "timeout_seconds": 30,
+  "max_retries": 3,
+  "backoff_seconds": 2.0,
+  "max_pages_per_council": 250,
+  "max_depth": 6,
+  "max_file_bytes": 104857600,
+  "max_sitemap_depth": 3,
+  "allowed_external_hosts": [],
+  "allow_external_report_downloads": false,
+  "allow_seed_redirects": false,
+  "max_external_document_depth": 2,
+  "max_external_documents_per_council": 100,
+  "max_external_download_bytes_per_council": 524288000,
+  "require_validated_seeds": true,
+  "respect_robots": true
+}

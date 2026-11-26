@@ -1,0 +1,21 @@
+PASS opt-in local seed validation
+PASS config-driven validation stores canonical redirect
+PASS directory seed refused before HTTP
+PASS page budget incomplete
+PASS explicit positive page-budget override
+PASS depth truncation incomplete
+PASS all source pages retained for same URL
+PASS failed extensionless report retained for review
+PASS robots sitemap and extensionless PDF
+PASS PDF SHA256 and deduplication
+PASS verified coverage
+PASS attempts and redirect chain persisted
+PASS scope and robots safeguards
+PASS 429 retry and robots disallow
+PASS persistent resume without duplicates
+PASS unknown-year candidate cannot imply not-found
+PASS coverage does not trust corrupted blob
+PASS corrupted PDF recovered
+PASS refresh supersedes stale combined financial row
+PASS processing failure is durable and not marked done
+integration tests passed

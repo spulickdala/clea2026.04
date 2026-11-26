@@ -1,0 +1,6 @@
+PASS source from unrelated working directory without auto-run or global leakage
+Coverage rows: 1080 
+PASS named Console arguments and returned coverage data
+PASS errors preserve the R session and crawl safety gates
+PASS underscore options, switches and omitted NULL values
+PASS repeated relative source and retained CLI/source separation

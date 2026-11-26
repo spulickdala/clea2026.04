@@ -1,0 +1,5 @@
+PASS help
+PASS subcommand help
+PASS offline CLI seeds
+PASS no implicit network crawl
+PASS CLI offline coverage

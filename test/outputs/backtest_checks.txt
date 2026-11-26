@@ -1,0 +1,38 @@
+PIPELINE FOR THE BACKTEST
+Expected completions FY22-FY25: C (approvals to Jun 2021 + flat assumption) = 869790; of which from observed pre-Jul-2021 approvals = 247743 (28%); D (all actual approvals) = 691521
+   FY2022: share of C completions resting on the flat assumption = 23%
+   FY2023: share of C completions resting on the flat assumption = 77%
+   FY2024: share of C completions resting on the flat assumption = 88%
+   FY2025: share of C completions resting on the flat assumption = 99%
+
+LGAs in model list: 538; with ERP >= 5000 at June 2021: 367 (small LGAs dropped: 171)
+
+[sa4, 2021-25] groups after rules: 69; LGAs: 341; groups dropped for total growth <= 500: 3 (Queensland - Outback; South Australia - Outback; Victoria - North West); fallbacks to size: A in 6, A2 in 9 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[sa4, 2021-23] groups after rules: 67; LGAs: 332; groups dropped for total growth <= 500: 5 (Queensland - Outback; Shepparton; South Australia - Outback; Victoria - North West; Warrnambool and South West); fallbacks to size: A in 6, A2 in 9 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[sa4, 2023-25] groups after rules: 65; LGAs: 314; groups dropped for total growth <= 500: 7 (Far West and Orana; Launceston and North East; Queensland - Outback; Riverina; South Australia - Outback; Tasmania - West and North West; Victoria - North West); fallbacks to size: A in 6, A2 in 9 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[sa4, 2021-22] groups after rules: 62; LGAs: 312; groups dropped for total growth <= 500: 10 (Far West and Orana; Melbourne - Outer East; Mornington Peninsula; Queensland - Outback; Shepparton; South Australia - Outback; Sydney - Inner West; Sydney - North Sydney and Hornsby; Victoria - North West; Warrnambool and South West); fallbacks to size: A in 4, A2 in 7 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[gccsa, 2021-25] groups after rules: 14; LGAs: 366; groups dropped for total growth <= 500: 0; fallbacks to size: A in 0, A2 in 1 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[gccsa, 2021-23] groups after rules: 14; LGAs: 366; groups dropped for total growth <= 500: 0; fallbacks to size: A in 0, A2 in 1 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[gccsa, 2023-25] groups after rules: 14; LGAs: 366; groups dropped for total growth <= 500: 0; fallbacks to size: A in 0, A2 in 1 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+[gccsa, 2021-22] groups after rules: 14; LGAs: 366; groups dropped for total growth <= 500: 0; fallbacks to size: A in 0, A2 in 1 groups, C in 0, D in 0
+   Check 4: actual and all predictor shares sum to 1 in every group: TRUE
+
+Bootstrap over SA4s (2021-25, 1000 draws): wMAE(C) - wMAE(A) = -31.46 pp, 90% interval [-67.35, -7.45]; C beats A in 100% of draws
+Bootstrap vs robust momentum A2: wMAE(C) - wMAE(A2) = -4.6 pp, 90% interval [-6.65, -2.65]; C beats A2 in 100% of draws
+Bootstrap best alpha for blends with A2: 0.5:1  0.75:87  1:912
+Bootstrap best alpha (lowest wMAE): 0.75:3  1:997
+wMAE(alpha=0.5, A2 blend) - wMAE(A2): mean -3.1 pp, 90% interval [-4.13, -2.14]

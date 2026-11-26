@@ -1,0 +1,100 @@
+Blank rows dropped: 2 (of 6144986)
+Rows with 'np' (not published) dwellings in type_work 1, own_sector 9: 0
+Check 1a. Sum over all rows (LGAs + state + Australia rows, so 3x the true total) by type_bld, new work, total sectors:
+   100 4527912; 110 2800305; 120 737475; 121 194661; 122 542814; 130 990132; 131 20586; 132 47427; 133 499056; 134 423063; 150 1727607
+Check 1b. Rows where 121+122 != 120: 0; 131..134 != 130: 0; 110+120+130 != 100: 0 (of 54264 LGA-months)
+Check 1c. Sectors: months where private(1) + public(5) != total(9) (national, all new dwellings): 0 of 96
+Dwellings by type of work, national, total sectors (only 'new' is used):
+     alt+conv alterations conversions    new
+1819     1177         617         560 186583
+1920      866         613         253 172432
+2021      783         564         219 220392
+2122      785         486         299 201058
+2223     1097         391         706 175611
+2324      782         450         332 162418
+2425      812         566         246 186125
+2526      871         536         335 204685
+  Other work types as % of new, whole period: 0.95%
+Check 1d. National new houses per month (lga_code 0, type 110), 2024-25: min 6704, max 10438 (ABS: about 9,000-10,000)
+Check 1e. Dwellings 2018-19 to 2025-26: ABS state rows vs sum of detailed LGA rows (new work, total sectors)
+ state ABS_state_total sum_of_LGAs diff
+   NSW          414831      414831    0
+   VIC          471959      471959    0
+   QLD          298198      298198    0
+    SA          102337      102337    0
+    WA          155348      155348    0
+   TAS           24284       24284    0
+    NT            4845        4845    0
+   ACT           37502       37502    0
+    OT               0           0    0
+   Australia (code 0) total: 1509304; sum of state rows: 1509304
+Check 2. LGA codes in approvals NOT in the 2025 list (after the two explicit recodes), with dwellings (new, all types):
+ lga_code dwl_num.1819 dwl_num.1920 dwl_num.2122 dwl_num.2223 dwl_num.2324 dwl_num.2425 dwl_num.2526 total
+    14200           33           23            0            0            0            0            0    56
+    10130           19           29            0            0            0            0            0    48
+    59799            2            0            6            0            0            0            0     8
+    19499            0            0            0            0            0            0            0     0
+    19799            0            0            0            0            0            0            0     0
+    29499            0            0            0            0            0            0            0     0
+    29799            0            0            0            0            0            0            0     0
+    39499            0            0            0            0            0            0            0     0
+    39799            0            0            0            0            0            0            0     0
+    49499            0            0            0            0            0            0            0     0
+    49799            0            0            0            0            0            0            0     0
+    59499            0            0            0            0            0            0            0     0
+    69499            0            0            0            0            0            0            0     0
+    69799            0            0            0            0            0            0            0     0
+    79499            0            0            0            0            0            0            0     0
+    79799            0            0            0            0            0            0            0     0
+    89499            0            0            0            0            0            0            0     0
+    89799            0            0            0            0            0            0            0     0
+    99499            0            0            0            0            0            0            0     0
+    99799            0            0            0            0            0            0            0     0
+   Unmapped total: 112 dwellings = 0.007% of all LGA approvals. Dropped.
+   Codes ending 499/799 are 'no usual address' / 'migratory' (zero dwellings). 10130 and 14200 appear only in 2018-19/2019-20 and are not in the 2021 correspondence: names could not be checked, so they are left unmapped.
+   Recoded: 25250 -> 24700; 71300 -> 71500; dwellings recoded: 8154
+Check 1f. Missing months/LGA-type cells are zero approvals (ABS lists every LGA x month). Months covered: 2018-07 to 2026-06 (96)
+Mapped LGAs: 548 of 548 in the 2025 list; approvals mapped: 1509192
+ABS tables found: abandonment sheets = Abandoned Dwellings (counts by state, type, time in pipeline) and Abandonment Rate (%); commencement and completion sheets = New Houses, New Townhouses, New Apartments. 17 rows each (FY2015-16 to FY2025-26); no further blocks.
+Parameters: FY of approval 2019-2026 (FY2026 = ABS year 2025-26, partial-year averages). 'Latest year' rule used for FY > 2026: none needed (ABS tables reach FY2026).
+  FY2026 values are for dwellings completed/abandoned so far in 2025-26 and are less stable than earlier years.
+Check 3. Conservation (approvals Jul 2018 - Jun 2026): approvals 1509192 = completed to Jun 2026 1215788 + still in pipeline at Jun 2026 258925 + abandoned 34479 = 1509192  (difference 0)
+Share of each FY's completions reachable from observed approvals (window starts Jul 2018), by type, using the FY2019 mean lag:
+     House Townhouse Apartment
+2019    28        11         0
+2020    97        89        11
+2021   100       100        89
+2022   100       100       100
+2023   100       100       100
+2024   100       100       100
+2025   100       100       100
+2026   100       100       100
+  Apartments take about 8-9 quarters from approval to completion, so FY2019-FY2021 completions from apartments are heavily understated; FY2022 onwards is largely complete for all types.
+Wrote pipeline_completions_lga.csv (13152 rows) and pipeline_parameters.csv (216 rows)
+
+VALIDATION against ABS estimated dwelling stock change (June to June), FY2021 and FY2022 only
+  (Approvals start Jul 2018: coverage of the completion window FY2021 = houses 100%, townhouses 100%, apartments 89%; FY2022 = 100/100/100%. FY2021 is therefore biased low, mainly for apartments.)
+FY2021 national: n_lga=538, stock_change=157716, exp_completions=171194, implied_demolition_pct_of_completions=7.9
+    n_lga stock_change exp_completions implied_demolition_pct_of_completions
+ACT     1         4749            4859                                   2.3
+NSW   129        45502           46559                                   2.3
+NT     18          492             619                                  20.5
+QLD    73        27093           32449                                  16.5
+SA     71         7710           10457                                  26.3
+TAS    29         2986            2629                                 -13.6
+VIC    80        58443           58013                                  -0.7
+WA    137        10741           15610                                  31.2
+   LGA-level (excluding approx LGAs, n=320): Pearson r = 0.94; Spearman = 0.97; weighted mean abs error (weights = stock change) = 25.4% of stock change; median abs error = 24 dwellings
+FY2022 national: n_lga=538, stock_change=146931, exp_completions=191789, implied_demolition_pct_of_completions=23.4
+    n_lga stock_change exp_completions implied_demolition_pct_of_completions
+ACT     1         4723            4691                                  -0.7
+NSW   129        37123           48804                                  23.9
+NT     18          547             565                                   3.1
+QLD    73        30985           32848                                   5.7
+SA     71         8146           11924                                  31.7
+TAS    29         3460            3737                                   7.4
+VIC    80        50310           68052                                  26.1
+WA    137        11637           21168                                  45.0
+   LGA-level (excluding approx LGAs, n=320): Pearson r = 0.964; Spearman = 0.959; weighted mean abs error (weights = stock change) = 36.2% of stock change; median abs error = 33 dwellings
+FY2021+FY2022 combined, LGA-level (n=320): Pearson r = 0.966; Spearman = 0.978
+Note: implied demolition % is stock change versus expected completions; a negative value means stock grew faster than expected completions (approvals pre-July 2018 missing in FY2021, ABS stock estimates are modelled, abandonment rates are averages).
