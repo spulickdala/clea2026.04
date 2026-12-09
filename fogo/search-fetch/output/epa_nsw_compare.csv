@@ -1,0 +1,129 @@
+lga,my_status,year_started,confidence,epa_category,my_category,agree
+Albury,Rolled out,2015,High,FOGO,FOGO,True
+Armidale,Rolled out,2011,Medium,FOGO,FOGO,True
+Ballina,Rolled out,2011,Medium,FOGO,FOGO,True
+Balranald,None found,NA,Medium,None,None,True
+Bathurst,Rolled out,2016,High,FOGO,FOGO,True
+Bayside (NSW),GO only,NA,Medium,GO,GO,True
+Bega Valley,Rolled out,2018,High,FOGO,FOGO,True
+Bellingen,Rolled out,NA,Medium,FOGO,FOGO,True
+Berrigan,Rolled out,NA,Medium,FOGO,FOGO,True
+Blacktown,Rolled out,2025,Medium,FOGO,FOGO,True
+Bland,None found,NA,Medium,None,None,True
+Blayney,Announced,NA,Medium,Planned,Planned,True
+Blue Mountains,Announced,NA,Low,Planned,Planned,True
+Bogan,None found,NA,Medium,None,None,True
+Bourke,None found,NA,Medium,None,None,True
+Brewarrina,None found,NA,Low,None,None,True
+Broken Hill,GO only,NA,Medium,Planned,GO,False
+Burwood,Trial,2022,Medium,GO,Planned,False
+Byron,Rolled out,2015,High,FOGO,FOGO,True
+Cabonne,Announced,NA,Medium,Planned,Planned,True
+Camden,GO only,NA,Medium,GO,GO,True
+Campbelltown (NSW),GO only,NA,Medium,GO,GO,True
+Canada Bay,Announced,NA,Medium,Planned,Planned,True
+Canterbury-Bankstown,Announced,NA,Medium,GO,Planned,False
+Carrathool,None found,NA,Low,None,None,True
+Central Coast (NSW),GO only,NA,Medium,GO,GO,True
+Central Darling,None found,NA,Low,None,None,True
+Cessnock,Rolled out,2025,High,FOGO,FOGO,True
+Clarence Valley,Rolled out,NA,Medium,FOGO,FOGO,True
+Cobar,None found,NA,Low,None,None,True
+Coffs Harbour,Rolled out,NA,Medium,FOGO,FOGO,True
+Coolamon,Rolled out,NA,Medium,FOGO,FOGO,True
+Coonamble,None found,NA,Medium,None,None,True
+Cootamundra-Gundagai,Rolled out,NA,Medium,FOGO,FOGO,True
+Cowra,None found,NA,Medium,None,None,True
+Cumberland,Trial,2023,Medium,Planned,Planned,True
+Dubbo,Rolled out,2018,High,FOGO,FOGO,True
+Dungog,Announced,NA,Medium,Planned,Planned,True
+Edward River,Rolled out,2024,High,FOGO,FOGO,True
+Eurobodalla,GO only,NA,Medium,GO,GO,True
+Fairfield,Rolled out,2024,High,FOGO,FOGO,True
+Federation,Rolled out,2015,Medium,FOGO,FOGO,True
+Forbes,Rolled out,2016,High,FOGO,FOGO,True
+Georges River,GO only,NA,Medium,GO,GO,True
+Gilgandra,None found,NA,Medium,None,None,True
+Glen Innes Severn,Announced,NA,Medium,Planned,Planned,True
+Goulburn Mulwaree,Rolled out,2019,Medium,FOGO,FOGO,True
+Greater Hume,Rolled out,2024,Medium,FOGO,FOGO,True
+Griffith,Announced,NA,Medium,Planned,Planned,True
+Gunnedah,GO only,NA,Medium,GO,GO,True
+Gwydir,Rolled out,NA,Medium,FOGO,FOGO,True
+Hawkesbury,Announced,NA,Medium,GO,Planned,False
+Hay,Rolled out,2024,Medium,FOGO,FOGO,True
+Hilltops,GO only,NA,Medium,GO,GO,True
+Hornsby,GO only,NA,Medium,Planned,GO,False
+Hunters Hill,Rolled out,NA,Medium,FOGO,FOGO,True
+Inner West,Rolled out,2020,Medium,FOGO,FOGO,True
+Inverell,None found,NA,Medium,Planned,None,False
+Junee,Rolled out,NA,Medium,FOGO,FOGO,True
+Kempsey,Rolled out,2017,Medium,FOGO,FOGO,True
+Kiama,Rolled out,2012,Medium,FOGO,FOGO,True
+Ku-ring-gai,GO only,NA,Medium,GO,GO,True
+Kyogle,Rolled out,2023,High,FOGO,FOGO,True
+Lachlan,GO only,NA,High,GO,GO,True
+Lake Macquarie,Rolled out,2018,High,FOGO,FOGO,True
+Lane Cove,Rolled out,NA,Medium,FOGO,FOGO,True
+Leeton,Rolled out,2024,High,FOGO,FOGO,True
+Lismore,Rolled out,2006,High,FOGO,FOGO,True
+Lithgow,Rolled out,2024,Medium,FOGO,FOGO,True
+Liverpool,None found,NA,Low,FOGO,None,False
+Liverpool Plains,GO only,NA,Medium,None,GO,False
+Lockhart,Rolled out,2020,Medium,FOGO,FOGO,True
+Maitland,Rolled out,2025,Medium,FOGO,FOGO,True
+Mid-Coast,GO only,NA,Medium,GO,GO,True
+Mid-Western,Rolled out,2018,Medium,FOGO,FOGO,True
+Moree Plains,Rolled out,NA,Medium,FOGO,FOGO,True
+Mosman,GO only,NA,Medium,GO,GO,True
+Murray River,Rolled out,2022,Medium,FOGO,FOGO,True
+Murrumbidgee,Rolled out,2023,High,FOGO,FOGO,True
+Muswellbrook,Rolled out,2024,High,FOGO,FOGO,True
+Nambucca Valley,Rolled out,NA,Medium,FOGO,FOGO,True
+Narrabri,Rolled out,NA,Medium,FOGO,FOGO,True
+Narrandera,None found,NA,Medium,None,None,True
+Narromine,Rolled out,2018,Medium,FOGO,FOGO,True
+Newcastle,Announced,NA,Medium,Planned,Planned,True
+North Sydney,GO only,NA,Medium,GO,GO,True
+Northern Beaches,Trial,2025,Medium,GO,Planned,False
+Oberon,None found,NA,Low,None,None,True
+Orange,Rolled out,2013,Medium,FOGO,FOGO,True
+Parkes,Rolled out,2022,Medium,FOGO,FOGO,True
+Parramatta,Rolled out,2024,High,FOGO,FOGO,True
+Penrith,Rolled out,2010,Medium,FOGO,FOGO,True
+Port Macquarie-Hastings,Rolled out,NA,Medium,FOGO,FOGO,True
+Port Stephens,Announced,NA,Medium,GO,Planned,False
+Queanbeyan-Palerang,Rolled out,NA,Medium,FOGO,FOGO,True
+Randwick,Rolled out,2021,High,FOGO,FOGO,True
+Richmond Valley,Rolled out,NA,Medium,FOGO,FOGO,True
+Ryde,GO only,NA,Medium,Planned,GO,False
+Shellharbour,Rolled out,2016,High,FOGO,FOGO,True
+Shoalhaven,None found,NA,Medium,Planned,None,False
+Singleton,Rolled out,2025,Medium,FOGO,FOGO,True
+Snowy Monaro,Rolled out,2015,Medium,FOGO,FOGO,True
+Snowy Valleys,Rolled out,2021,High,FOGO,FOGO,True
+Strathfield,GO only,NA,Medium,GO,GO,True
+Sutherland,Rolled out,2026,Medium,Planned,FOGO,False
+Sydney,Rolled out,2019,Medium,FOGO,FOGO,True
+Tamworth,GO only,NA,Medium,GO,GO,True
+Temora,None found,NA,Low,None,None,True
+Tenterfield,None found,NA,High,None,None,True
+The Hills,Announced,NA,Medium,Planned,Planned,True
+Tweed,Rolled out,2017,Medium,FOGO,FOGO,True
+Upper Hunter,Rolled out,NA,Medium,FOGO,FOGO,True
+Upper Lachlan,GO only,NA,Medium,GO,GO,True
+Uralla,GO only,NA,High,GO,GO,True
+Wagga Wagga,Rolled out,2018,High,FOGO,FOGO,True
+Walcha,GO only,NA,Medium,GO,GO,True
+Walgett,Unknown,NA,Low,None,?,False
+Warren,None found,NA,Low,None,None,True
+Warrumbungle,None found,NA,Medium,None,None,True
+Waverley,Trial,NA,Medium,Planned,Planned,True
+Weddin,None found,NA,Medium,None,None,True
+Wentworth,Rolled out,2026,High,FOGO,FOGO,True
+Willoughby,GO only,NA,Medium,GO,GO,True
+Wingecarribee,GO only,NA,Medium,GO,GO,True
+Wollondilly,GO only,NA,Medium,GO,GO,True
+Wollongong,Rolled out,2020,High,FOGO,FOGO,True
+Woollahra,Rolled out,2008,Medium,FOGO,FOGO,True
+Yass Valley,None found,NA,Medium,Planned,None,False

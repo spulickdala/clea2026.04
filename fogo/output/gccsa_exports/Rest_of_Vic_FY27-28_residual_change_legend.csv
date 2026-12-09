@@ -1,0 +1,9 @@
+metric,value_percent,label,hex_colour
+change,-22.0,-22%,#08306B
+change,-18.3,-18.3%,#08519B
+change,-14.7,-14.7%,#3182BD
+change,-11.0,-11%,#6CAED6
+change,-7.3,-7.3%,#9ECAE1
+change,-3.7,-3.7%,#C6DBEF
+change,0.0,0%,transparent
+change,,No projection,#BDBDBD

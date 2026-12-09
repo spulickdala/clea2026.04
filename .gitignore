@@ -1,6 +1,33 @@
-./scraping/data/crawl-r-national/reports/*.pdf
-/scraping/data/crawl-r-national/reports
-/scraping/data/crawl-r/reports
 *.xlsx
-scraping/data/crawl-r-national/crawl_state.sqlite
-scraping/data/crawl-r/crawl_state.sqlite
+
+# Local environments and session files
+.DS_Store
+.RData
+.Rhistory
+.venv/
+__pycache__/
+.pytest_cache/
+/fogo/scraping/.r-library/
+/fogo/scraping/.venv-python/
+
+# Downloaded reports, parsed text, crawl state, and generated manifests
+/fogo/scraping/data/crawl-*/
+/fogo/lga-local/out/
+
+# Search-fetch corpus, generated extracts, and transfer archives
+/fogo/search-fetch/markdown/
+/fogo/search-fetch/data/md_cache/
+/fogo/search-fetch/data/md_inventory.csv
+/fogo/search-fetch/data/md_hits.csv
+/fogo/search-fetch/data/md_extract.csv
+/fogo/search-fetch/data/md_folder_lga_map.csv
+/fogo/search-fetch/data/md_validation.csv
+/fogo/search-fetch/fogo_md_check.zip
+/fogo/search-fetch/fogo_sync*.zip
+
+# Generated files under the pre-reorganization paths
+/scraping/.r-library/
+/scraping/data/crawl-*/
+/fogo/search-fetch/data
+/municipal-growth/data/shapefiles
+/scraping/.r-library

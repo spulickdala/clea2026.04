@@ -4,13 +4,13 @@
     {
       "name": "muni-app",
       "runtimeExecutable": "Rscript",
-      "runtimeArgs": ["-e", "shiny::runApp(shiny::shinyAppFile('dashboards/muni_app.R'), port=4747, launch.browser=FALSE)"],
+      "runtimeArgs": ["-e", "setwd('municipal-growth'); shiny::runApp(shiny::shinyAppFile('dashboards/muni_app.R'), port=4747, launch.browser=FALSE)"],
       "port": 4747
     },
     {
       "name": "option3-app",
       "runtimeExecutable": "Rscript",
-      "runtimeArgs": ["-e", "shiny::runApp(shiny::shinyAppFile('dashboards/option3_app.R'), port=4748, launch.browser=FALSE)"],
+      "runtimeArgs": ["-e", "setwd('municipal-growth'); shiny::runApp(shiny::shinyAppFile('dashboards/option3_app.R'), port=4748, launch.browser=FALSE)"],
       "port": 4748
     }
   ]

@@ -1,3 +1,0 @@
-# Comments appear after the "#" symbol at the start of a line, or after a directive
-User-agent: * # match all bots
-  Disallow: / # keep them out
