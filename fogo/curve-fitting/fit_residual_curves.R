@@ -7,7 +7,8 @@
 #   stress$rollout
 #   stress$placebos
 #   annual_reductions
-# No packages are required. To change the settings, edit the call at the bottom.
+# The Excel export uses openxlsx (install.packages("openxlsx") if needed).
+# To change the settings, edit the call at the bottom.
 
 residual_curve <- function(year, after_pct, drop_pct, midpoint_year, transition_scale) {
   after_pct + drop_pct * plogis((midpoint_year - year) / transition_scale)
@@ -225,7 +226,8 @@ plot_residual_curves <- function(results, bootstrap_reps = 499L) {
 }
 
 stress_test_residual_curves <- function(csv_file = "rolled_out_councils.csv",
-                                        include_historical_fits = FALSE) {
+                                        include_historical_fits = FALSE,
+                                        last_year = 10L) {
   data <- read_residual_data(csv_file)
   data$council_id <- interaction(data$state, data$council, drop = TRUE)
   data <- subset(data, !is.na(council_id) & tolower(previous_bin) != "unknown")
@@ -280,7 +282,7 @@ stress_test_residual_curves <- function(csv_file = "rolled_out_councils.csv",
 
     rollout <- lapply(seq_len(nrow(settings)), function(i) {
       setting <- settings[i, ]
-      sample <- subset(group, year >= setting$from & year <= 10)
+      sample <- subset(group, year >= setting$from & year <= last_year)
       if (setting$omit_year_zero) sample <- subset(sample, year != 0)
       sample <- councils_on_both_sides(sample, midpoint = 0)
       if (nlevels(sample$council_id) < 2) return(NULL)
@@ -296,7 +298,7 @@ stress_test_residual_curves <- function(csv_file = "rolled_out_councils.csv",
                        sample)
         calendar_drop <- -coef(calendar)[["transition"]]
       }
-      row <- data.frame(previous_bin = bin, setting, to = 10,
+      row <- data.frame(previous_bin = bin, setting, to = last_year,
                         councils = nlevels(sample$council_id), observations = nrow(sample),
                         flat_drop_pp = -coef(flat)[["transition"]],
                         segmented_drop_pp = -coef(segmented)[["transition"]],
@@ -347,60 +349,153 @@ annual_residual_reductions <- function(stress) {
              go_plus_two_bin_pp_reduction = reduction("GO + 2-bin"))
 }
 
-plot_residual_stress_test <- function(stress, bootstrap_reps = 499L) {
-  fits <- stress$primary_fits
-  if (!length(fits)) return(invisible(NULL))
-  year_limits <- range(vapply(fits, function(fit) range(fit$data$year), numeric(2)))
-  old_par <- par(mfrow = c(1, length(fits)), mar = c(4.3, 4.4, 3.2, 1.2))
+residual_stress_series <- function(fit, bootstrap_reps = 499L, curve_points = 301L) {
+  data <- fit$data
+  year <- seq(min(data$year), max(data$year), length.out = curve_points)
+  reference <- data.frame(year = year, pre_year = pmin(year, 0), post_year = pmax(year, 0),
+                          transition = plogis(year / fit$summary$scale))
+  # Use the average council baseline so that each council has equal weight
+  # in the plotted curve, even when they contribute different numbers of years.
+  project <- function(model, sample) {
+    time_terms <- setdiff(attr(terms(model), "term.labels"), "council_id")
+    slopes <- coef(model)[time_terms]
+    time_effect <- as.vector(as.matrix(sample[time_terms]) %*% slopes)
+    council_level <- tapply(fitted(model) - time_effect, sample$council_id, mean)
+    predictions <- mean(council_level) + as.vector(as.matrix(reference[time_terms]) %*% slopes)
+    list(predictions = predictions, council_level = council_level)
+  }
+  flat <- project(fit$flat, data)
+  segmented <- project(fit$segmented, data)
+  council_level <- segmented$council_level
+  adjusted <- data$residual_pct - council_level[data$council_id] + mean(council_level)
+  annual <- aggregate(adjusted, list(year = data$year), mean)
+  names(annual)[2] <- "adjusted_pct"
+  bands <- bootstrap_curve_band(data$council_id, function(councils) {
+    sample <- data[unlist(councils, use.names = FALSE), ]
+    # Repeated draws of a council each count once in the bootstrap average.
+    sample$council_id <- factor(rep(seq_along(councils), lengths(councils)))
+    flat_refit <- lm(formula(fit$flat), sample)
+    segmented_refit <- lm(formula(fit$segmented), sample)
+    c(project(flat_refit, sample)$predictions,
+      project(segmented_refit, sample)$predictions)
+  }, bootstrap_reps)
+  flat_band <- segmented_band <- NULL
+  if (!is.null(bands)) {
+    flat_band <- bands[, seq_along(year)]
+    segmented_band <- bands[, length(year) + seq_along(year)]
+  }
+  list(observations = data, adjusted = adjusted, annual = annual, year = year,
+       flat_pct = flat$predictions, segmented_pct = segmented$predictions,
+       flat_band = flat_band, segmented_band = segmented_band)
+}
+
+write_residual_curve_workbook <- function(series, file = "residual_curve_data_compact.xlsx") {
+  if (!requireNamespace("openxlsx", quietly = TRUE)) {
+    stop('Install openxlsx with install.packages("openxlsx") to export the curve workbook.')
+  }
+  bins <- c("2-bin", "GO + 2-bin")
+  if (!all(bins %in% names(series))) stop("A fitted curve is required for both workbook sheets.")
+
+  workbook <- openxlsx::createWorkbook()
+  title_style <- openxlsx::createStyle(fontSize = 15, textDecoration = "bold")
+  section_style <- openxlsx::createStyle(textDecoration = "bold", fontColour = "#24465B")
+  percent_style <- openxlsx::createStyle(numFmt = "0.00%")
+  curve_year_style <- openxlsx::createStyle(numFmt = "0.00")
+  header_row <- 6L
+
+  for (bin in bins) {
+    group <- series[[bin]]
+    if (is.null(group$flat_band)) stop("No flat-tailed confidence band available for ", bin, ".")
+    markers <- data.frame("Year since rollout" = group$annual$year,
+                          "Adjusted annual mean" = group$annual$adjusted_pct / 100,
+                          check.names = FALSE)
+    curve <- data.frame("Year since rollout" = group$year,
+                        "Flat-tailed fit" = group$flat_pct / 100,
+                        "95% lower bound" = group$flat_band[1, ] / 100,
+                        "95% upper bound" = group$flat_band[2, ] / 100,
+                        check.names = FALSE)
+    data <- group$observations
+    councils <- data.frame("Council" = data$council, "State" = data$state,
+                           "Year since rollout" = data$year,
+                           "Observed share" = data$residual_pct / 100,
+                           "Adjusted share" = group$adjusted / 100,
+                           check.names = FALSE)
+    councils <- councils[order(data$state, data$council, data$year), ]
+
+    openxlsx::addWorksheet(workbook, bin, gridLines = FALSE)
+    title <- sprintf("%s residual waste share (%d councils)", bin, nlevels(data$council_id))
+    openxlsx::writeData(workbook, bin, title, colNames = FALSE)
+    openxlsx::addStyle(workbook, bin, title_style, rows = 1, cols = 1)
+    openxlsx::setRowHeights(workbook, bin, rows = 1, heights = 22)
+    period <- sprintf("Years %+d through %+d. Year 0 is the rollout financial year.",
+                      min(data$year), max(data$year))
+    openxlsx::writeData(workbook, bin, period, startRow = 2, colNames = FALSE)
+    openxlsx::writeData(workbook, bin, "Markers average the adjusted council shares for each year.",
+                        startRow = 4, colNames = FALSE)
+    openxlsx::writeData(workbook, bin,
+                        "Pointwise 95% confidence bounds use whole-council bootstrap resampling.",
+                        startRow = 3, colNames = FALSE)
+    openxlsx::writeData(workbook, bin, "Annual markers", startRow = 5, colNames = FALSE)
+    openxlsx::writeData(workbook, bin, "Flat-tailed fit and confidence band",
+                        startCol = 4, startRow = 5, colNames = FALSE)
+    openxlsx::writeData(workbook, bin, "Council-year observations",
+                        startCol = 9, startRow = 5, colNames = FALSE)
+    openxlsx::addStyle(workbook, bin, section_style, rows = 5, cols = c(1, 4, 9), gridExpand = TRUE)
+    openxlsx::writeDataTable(workbook, bin, markers, startRow = header_row,
+                             tableStyle = "TableStyleMedium2", withFilter = FALSE)
+    openxlsx::writeDataTable(workbook, bin, curve, startCol = 4, startRow = header_row,
+                             tableStyle = "TableStyleMedium2", withFilter = FALSE)
+    openxlsx::writeDataTable(workbook, bin, councils, startCol = 9, startRow = header_row,
+                             tableStyle = "TableStyleMedium2", withFilter = TRUE)
+    openxlsx::addStyle(workbook, bin, percent_style, rows = header_row + seq_len(nrow(councils)),
+                        cols = 12:13, gridExpand = TRUE)
+    openxlsx::addStyle(workbook, bin, percent_style, rows = header_row + seq_len(nrow(markers)), cols = 2)
+    openxlsx::addStyle(workbook, bin, percent_style, rows = header_row + seq_len(nrow(curve)),
+                        cols = 5:7, gridExpand = TRUE)
+    openxlsx::addStyle(workbook, bin, curve_year_style, rows = header_row + seq_len(nrow(curve)), cols = 4)
+    openxlsx::setColWidths(workbook, bin, cols = 1:13,
+                           widths = c(21, 24, 3, 21, 18, 19, 19, 3, 26, 10, 21, 19, 19))
+    openxlsx::freezePane(workbook, bin, firstActiveRow = header_row + 1L)
+    openxlsx::pageSetup(workbook, bin, orientation = "landscape", fitToWidth = 1, fitToHeight = 0)
+  }
+
+  # openxlsx 4.2.9 adds drawing relationships to empty sheets without creating
+  # the drawing parts. Remove these unused references for workbook readers.
+  workbook$worksheets_rels <- lapply(workbook$worksheets_rels, function(relationships) {
+    relationships[!grepl("/relationships/(drawing|vmlDrawing)\"", relationships)]
+  })
+  workbook$Content_Types <- workbook$Content_Types[!grepl("/xl/drawings/", workbook$Content_Types)]
+  openxlsx::saveWorkbook(workbook, file, overwrite = TRUE)
+  invisible(file)
+}
+
+plot_residual_stress_test <- function(stress, bootstrap_reps = 499L,
+                                      series = lapply(stress$primary_fits, residual_stress_series,
+                                                      bootstrap_reps = bootstrap_reps)) {
+  if (!length(series)) return(invisible(NULL))
+  year_limits <- range(vapply(series, function(group) range(group$year), numeric(2)))
+  old_par <- par(mfrow = c(1, length(series)), mar = c(4.3, 4.4, 3.2, 1.2))
   on.exit(par(old_par))
 
-  for (bin in names(fits)) {
-    fit <- fits[[bin]]
-    data <- fit$data
-    year <- seq(min(data$year), max(data$year), length.out = 301)
-    reference <- data.frame(year = year, pre_year = pmin(year, 0), post_year = pmax(year, 0),
-                            transition = plogis(year / fit$summary$scale))
-    # Use the average council baseline so that each council has equal weight
-    # in the plotted curve, even when they contribute different numbers of years.
-    project <- function(model, sample) {
-      time_terms <- setdiff(attr(terms(model), "term.labels"), "council_id")
-      slopes <- coef(model)[time_terms]
-      time_effect <- as.vector(as.matrix(sample[time_terms]) %*% slopes)
-      council_level <- tapply(fitted(model) - time_effect, sample$council_id, mean)
-      predictions <- mean(council_level) + as.vector(as.matrix(reference[time_terms]) %*% slopes)
-      list(predictions = predictions, council_level = council_level)
-    }
-    flat <- project(fit$flat, data)
-    segmented <- project(fit$segmented, data)
-    council_level <- segmented$council_level
-    adjusted <- data$residual_pct - council_level[data$council_id] + mean(council_level)
-    annual <- aggregate(adjusted, list(year = data$year), mean)
-    names(annual)[2] <- "adjusted_pct"
-    bands <- bootstrap_curve_band(data$council_id, function(councils) {
-      sample <- data[unlist(councils, use.names = FALSE), ]
-      # Repeated draws of a council each count once in the bootstrap average.
-      sample$council_id <- factor(rep(seq_along(councils), lengths(councils)))
-      flat_refit <- lm(formula(fit$flat), sample)
-      segmented_refit <- lm(formula(fit$segmented), sample)
-      c(project(flat_refit, sample)$predictions,
-        project(segmented_refit, sample)$predictions)
-    }, bootstrap_reps)
+  for (bin in names(series)) {
+    group <- series[[bin]]
+    data <- group$observations
+    year <- group$year
+    annual <- group$annual
     plot(annual$year, annual$adjusted_pct, type = "n",
          xlab = "Years since FOGO rollout", ylab = "Residual share of waste (%)",
          xlim = year_limits, ylim = c(20, 90),
-         main = paste0(bin, " (", fit$summary$councils, " councils)"))
+         main = paste0(bin, " (", nlevels(data$council_id), " councils)"))
     flat_colour <- "#B56027"
     segmented_colour <- "#1A6672"
-    if (!is.null(bands)) {
-      draw_curve_band(year, bands[, seq_along(year)], flat_colour)
-      draw_curve_band(year, bands[, length(year) + seq_along(year)], segmented_colour)
-    }
+    draw_curve_band(year, group$flat_band, flat_colour)
+    draw_curve_band(year, group$segmented_band, segmented_colour)
     abline(v = 0, col = "grey65", lty = 3)
     council_colour <- adjustcolor("#456B80", alpha.f = 0.22)
-    draw_council_lines(data$year, adjusted, data$council_id, council_colour)
+    draw_council_lines(data$year, group$adjusted, data$council_id, council_colour)
     points(annual$year, annual$adjusted_pct, pch = 16, col = "grey35")
-    lines(year, flat$predictions, col = flat_colour, lty = 2, lwd = 2)
-    lines(year, segmented$predictions, col = segmented_colour, lwd = 2.5)
+    lines(year, group$flat_pct, col = flat_colour, lty = 2, lwd = 2)
+    lines(year, group$segmented_pct, col = segmented_colour, lwd = 2.5)
     legend("topright", c("Individual council", "Adjusted annual mean",
                          "Flat sides (95% band)", "Separate slopes (95% band)"),
            pch = c(NA, 16, NA, NA), lty = c(1, NA, 2, 1), lwd = c(0.85, NA, 2, 2.5),
@@ -428,4 +523,9 @@ print(stress$placebos, row.names = FALSE, digits = 3)
 annual_reductions <- annual_residual_reductions(stress)
 cat("\nYear-on-year drop in the flat-tailed logistic curves (percentage points)\n")
 print(round(annual_reductions, 3), row.names = FALSE)
+# The compact workbook refits within years -5 through +9, including both endpoints.
+workbook_stress <- stress_test_residual_curves(csv_file, last_year = 9L)
+workbook_series <- lapply(workbook_stress$primary_fits, residual_stress_series, curve_points = 141L)
+workbook_file <- write_residual_curve_workbook(workbook_series)
+cat("Wrote", workbook_file, "\n")
 if (interactive()) plot_residual_stress_test(stress)
